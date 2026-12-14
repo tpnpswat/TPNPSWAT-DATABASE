@@ -1,0 +1,4327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DATABASE — SPECIAL WEAPON AND TACTICS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* =====================================================================
+       1. DARK TACTICAL THEME (#06080c) & STRICT ICON CONSTRAINTS
+       ===================================================================== */
+    :root {
+      --bg-void: #06080c;
+      --bg-panel: #0b0f16;
+      --bg-card: #101621;
+      --bg-elevated: #161e2d;
+      --bg-hover: #1d273a;
+      --border-subtle: #232f44;
+      --border-strong: #344460;
+      --text-primary: #f4f7fc;
+      --text-secondary: #c5d0e0;
+      --text-muted: #8493a9;
+      --accent-amber: #f59e0b;
+      --accent-gold: #eab308;
+      --accent-amber-dark: #d97706;
+
+      --status-green-bg: rgba(34, 197, 94, 0.14);
+      --status-green-border: rgba(34, 197, 94, 0.45);
+      --status-green-text: #86efac;
+      --status-amber-bg: rgba(245, 158, 11, 0.16);
+      --status-amber-border: rgba(245, 158, 11, 0.48);
+      --status-amber-text: #fcd34d;
+      --status-red-bg: rgba(239, 68, 68, 0.18);
+      --status-red-border: rgba(239, 68, 68, 0.52);
+      --status-red-text: #fca5a5;
+      --status-blue-bg: rgba(59, 130, 246, 0.16);
+      --status-blue-border: rgba(59, 130, 246, 0.48);
+      --status-blue-text: #93c5fd;
+      --status-purple-bg: rgba(168, 85, 247, 0.16);
+      --status-purple-border: rgba(168, 85, 247, 0.48);
+      --status-purple-text: #d8b4fe;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    svg {
+      display: inline-block;
+      vertical-align: middle;
+      max-width: 100%;
+      max-height: 100%;
+      flex-shrink: 0;
+    }
+
+    .icon-14 { width: 14px; height: 14px; }
+    .icon-16 { width: 16px; height: 16px; }
+    .icon-18 { width: 18px; height: 18px; }
+    .icon-20 { width: 20px; height: 20px; }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* =====================================================================
+       2. INTRO SCREEN (#intro-screen) & REACHABLE SCANNER TRIGGER
+       ===================================================================== */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(234, 179, 8, 0.14), transparent 55%),
+        linear-gradient(180deg, rgba(6, 8, 12, 0.96) 0%, rgba(11, 15, 22, 0.99) 100%),
+        var(--bg-void);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      overflow-y: auto;
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.28s ease;
+    }
+
+    #intro-screen.dismissed {
+      display: none !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    .intro-card {
+      position: relative;
+      z-index: 62;
+      width: 100%;
+      max-width: 780px;
+      background-color: var(--bg-panel);
+      border: 1.5px solid var(--border-strong);
+      border-top: 4px solid var(--accent-amber);
+      border-radius: 16px;
+      padding: 28px 26px 26px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9);
+      overflow: visible;
+      pointer-events: auto;
+    }
+
+    .intro-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .intro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-gold);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
+      flex-shrink: 0;
+    }
+
+    .intro-hero {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    /* Borderless intro emblem directly on dark surface */
+    .intro-crest-plain {
+      width: 68px;
+      height: 68px;
+      background: transparent;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      border-radius: 0;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+
+    .intro-crest-svg {
+      width: 60px;
+      height: 60px;
+      color: var(--accent-gold);
+      filter: drop-shadow(0 0 12px rgba(234, 179, 8, 0.25));
+    }
+
+    .intro-title {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      line-height: 1.15;
+    }
+
+    .db-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--accent-gold);
+      color: var(--bg-void);
+      font-size: 12px;
+      font-weight: 900;
+      padding: 4px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+    }
+
+    .intro-motto {
+      margin: 7px 0 0;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .intro-brief {
+      margin: 0 0 18px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    @keyframes scannerSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes scannerPulse {
+      0%, 100% { box-shadow: 0 0 24px rgba(245, 158, 11, 0.22), inset 0 0 14px rgba(245, 158, 11, 0.12); }
+      50% { box-shadow: 0 0 36px rgba(234, 179, 8, 0.38), inset 0 0 20px rgba(234, 179, 8, 0.22); }
+    }
+
+    @keyframes swatIntroBarGlow {
+      0%, 100% {
+        opacity: 0.55;
+        box-shadow: 0 0 10px rgba(234, 179, 8, 0.25);
+      }
+      50% {
+        opacity: 1;
+        box-shadow: 0 0 22px rgba(250, 204, 21, 0.55);
+      }
+    }
+
+    .intro-card::before,
+    .intro-card::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-color: rgba(250, 204, 21, 0.72);
+      pointer-events: none;
+    }
+
+    .intro-card::before {
+      top: 10px;
+      left: 10px;
+      border-top: 2px solid rgba(250, 204, 21, 0.72);
+      border-left: 2px solid rgba(250, 204, 21, 0.72);
+      border-top-left-radius: 6px;
+    }
+
+    .intro-card::after {
+      bottom: 10px;
+      right: 10px;
+      border-bottom: 2px solid rgba(250, 204, 21, 0.72);
+      border-right: 2px solid rgba(250, 204, 21, 0.72);
+      border-bottom-right-radius: 6px;
+    }
+
+    .swat-intro-rule {
+      width: 100%;
+      height: 2px;
+      margin: 4px 0 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent 0%, rgba(234, 179, 8, 0.85) 50%, transparent 100%);
+      pointer-events: none;
+      animation: swatIntroBarGlow 2.8s ease-in-out infinite;
+    }
+
+    .intro-trigger-zone {
+      position: relative;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding-top: 8px;
+      pointer-events: auto;
+      isolation: isolate;
+    }
+
+    .scanner-outer-ring {
+      position: relative;
+      z-index: 75;
+      width: 128px;
+      height: 128px;
+      border-radius: 999px;
+      padding: 8px;
+      background: radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.14), rgba(11, 15, 22, 0.98) 76%);
+      border: 2px solid rgba(245, 158, 11, 0.82);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      pointer-events: auto !important;
+      touch-action: manipulation;
+      user-select: none;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .scanner-outer-ring::before,
+    .scanner-outer-ring::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 999px;
+      border: 1.5px dashed rgba(234, 179, 8, 0.65);
+      pointer-events: none !important;
+      z-index: 0;
+      animation: scannerSpin 10s linear infinite;
+    }
+
+    .scanner-outer-ring:hover,
+    .scanner-outer-ring:focus-within {
+      border-color: var(--accent-gold);
+    }
+
+    .scanner-outer-ring.is-scanning {
+      transform: scale(0.95);
+    }
+
+    #scannerCoreBtn {
+      position: relative;
+      z-index: 80;
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.24), rgba(16, 22, 33, 0.99) 74%);
+      border: 1.5px solid var(--accent-amber);
+      color: var(--accent-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      pointer-events: auto !important;
+      touch-action: manipulation;
+      user-select: none;
+      overflow: hidden;
+      animation: scannerPulse 2.8s ease-in-out infinite;
+      transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    #scannerCoreBtn:hover,
+    #scannerCoreBtn:focus-visible {
+      background: radial-gradient(circle at 50% 45%, rgba(234, 179, 8, 0.34), rgba(29, 39, 58, 0.99) 74%);
+      color: #fde047;
+      transform: scale(0.97);
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+
+    .scanner-svg {
+      width: 54px;
+      height: 54px;
+      pointer-events: none;
+    }
+
+    .intro-trigger-caption {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      text-align: center;
+    }
+
+    .intro-trigger-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* =====================================================================
+       3. 10-SECOND (#breach-transition) TACTICAL BREACH OVERLAY
+       ===================================================================== */
+    @keyframes breachTopShutter10s {
+      0% { transform: translateY(-100%); opacity: 0.96; }
+      10% { transform: translateY(0%); opacity: 1; }
+      88% { transform: translateY(0%); opacity: 1; }
+      100% { transform: translateY(-100%); opacity: 0; }
+    }
+
+    @keyframes breachBottomShutter10s {
+      0% { transform: translateY(100%); opacity: 0.96; }
+      10% { transform: translateY(0%); opacity: 1; }
+      88% { transform: translateY(0%); opacity: 1; }
+      100% { transform: translateY(100%); opacity: 0; }
+    }
+
+    @keyframes breachScanBeam10s {
+      0% { top: 10%; opacity: 0; }
+      10% { opacity: 0.95; }
+      32% { top: 88%; opacity: 0.85; }
+      52% { top: 12%; opacity: 0.95; }
+      74% { top: 88%; opacity: 0.85; }
+      92% { top: 18%; opacity: 0.4; }
+      100% { top: 90%; opacity: 0; }
+    }
+
+    @keyframes breachCenterShow10s {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.88); }
+      12% { opacity: 1; transform: translate(-50%, -50%) scale(1.02); }
+      20% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      88% { opacity: 1; transform: translate(-50%, -50%) scale(1.01); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.96); }
+    }
+
+    @keyframes breachCrestMotion {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+        filter: drop-shadow(0 0 20px rgba(234, 179, 8, 0.42));
+      }
+      50% {
+        transform: translateY(-7px) scale(1.07);
+        filter: drop-shadow(0 0 34px rgba(250, 204, 21, 0.8));
+      }
+    }
+
+    @keyframes breachSideRailPulseLeft {
+      0%, 100% {
+        opacity: 0.45;
+        transform: translateX(0px);
+      }
+      50% {
+        opacity: 0.95;
+        transform: translateX(5px);
+      }
+    }
+
+    @keyframes breachSideRailPulseRight {
+      0%, 100% {
+        opacity: 0.45;
+        transform: translateX(0px);
+      }
+      50% {
+        opacity: 0.95;
+        transform: translateX(-5px);
+      }
+    }
+
+    @keyframes breachShutterGlowPulse {
+      0%, 100% {
+        opacity: 0.45;
+      }
+      50% {
+        opacity: 0.95;
+      }
+    }
+
+    @keyframes breachProgressShimmer {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(260%);
+      }
+    }
+
+    #breach-transition {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #breach-transition.is-breaching {
+      display: block !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto;
+    }
+
+    .breach-shutter-top,
+    .breach-shutter-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background: linear-gradient(180deg, var(--bg-void) 0%, var(--bg-panel) 100%);
+      pointer-events: none;
+    }
+
+    .breach-shutter-top {
+      top: 0;
+      border-bottom: 1.5px solid rgba(250, 204, 21, 0.45);
+      box-shadow: 0 4px 26px rgba(234, 179, 8, 0.16);
+      transform: translateY(-100%);
+    }
+
+    .breach-shutter-bottom {
+      bottom: 0;
+      border-top: 1.5px solid rgba(250, 204, 21, 0.45);
+      box-shadow: 0 -4px 26px rgba(234, 179, 8, 0.16);
+      transform: translateY(100%);
+    }
+
+    /* Completely borderless breach emblem with zero box, border, or background */
+    .breach-center-emblem {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 125;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      border-radius: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .breach-crest-svg {
+      width: 148px;
+      height: 148px;
+      color: var(--accent-gold);
+      filter: drop-shadow(0 0 22px rgba(234, 179, 8, 0.4));
+    }
+
+    #breach-transition.is-breaching .breach-crest-svg {
+      animation: breachCrestMotion 1.6s ease-in-out infinite;
+    }
+
+    /* Ready-to-swap custom image slot for transition emblem with automatic SVG fallback */
+    .breach-logo-img {
+  width: 210px;
+  height: 210px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 16px auto;
+  transform: translateY(-10px);
+  filter: drop-shadow(0 0 22px rgba(234, 179, 8, 0.42));
+}
+
+    .breach-logo-img.has-custom-src {
+      display: block;
+    }
+
+    #breach-transition.is-breaching .breach-logo-img.has-custom-src {
+      animation: breachCrestMotion 1.6s ease-in-out infinite;
+    }
+
+    .breach-logo-img.has-custom-src + #breachFallbackCrest {
+      display: none;
+    }
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.brand-lockup .header-swat-logo {
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  max-width: 64px;
+  min-height: 64px;
+  max-height: 64px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 10px rgba(234, 179, 8, 0.35));
+}
+.tab-btn img,
+.nav-tab img,
+.tab-logo {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  max-width: 18px;
+  min-height: 18px;
+  max-height: 18px;
+  object-fit: contain;
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+    .breach-title {
+      font-size: clamp(26px, 4.2vw, 42px);
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 0 24px rgba(255, 255, 255, 0.32), 0 0 36px rgba(234, 179, 8, 0.25);
+      text-align: center;
+      line-height: 1.08;
+    }
+
+    .breach-progress-track {
+      position: relative;
+      width: 240px;
+      max-width: 76vw;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+    }
+
+    .breach-progress-track::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.75), transparent);
+      pointer-events: none;
+    }
+
+    #breach-transition.is-breaching .breach-progress-track::after {
+      animation: breachProgressShimmer 1.25s linear infinite;
+    }
+
+    .breach-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-amber), var(--accent-gold), #fef08a);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.55);
+      transition: width 0.2s linear;
+    }
+
+    .breach-status-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      text-align: center;
+      animation: breachShutterGlowPulse 1.5s ease-in-out infinite;
+    }
+
+    #breach-transition.is-breaching .breach-shutter-top {
+      animation: breachTopShutter10s 10000ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    #breach-transition.is-breaching .breach-shutter-bottom {
+      animation: breachBottomShutter10s 10000ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    #breach-transition.is-breaching .breach-center-emblem {
+      animation: breachCenterShow10s 9800ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scanner-outer-ring::before,
+      #scannerCoreBtn,
+      #breach-transition.is-breaching .breach-shutter-top,
+      #breach-transition.is-breaching .breach-shutter-bottom,
+      #breach-transition.is-breaching .breach-center-emblem,
+      #breach-transition.is-breaching .breach-crest-svg,
+      #breach-transition.is-breaching .breach-progress-track::after,
+      .breach-status-label {
+        animation: none !important;
+      }
+    }
+
+    /* =====================================================================
+       4. HEADER & NAVIGATION TABS
+       ===================================================================== */
+    #main-app {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      background-color: var(--bg-void);
+    }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+     background:
+    linear-gradient(
+      180deg,
+      rgba(8, 10, 14, 0.88) 0%,
+      rgba(10, 12, 16, 0.72) 55%,
+      rgba(8, 10, 14, 0.94) 100%
+    ),
+    url('grouppic.png.png') center 40% / cover no-repeat,
+    #0a0c10;
+    }
+
+    @keyframes headerYellowSweepOneWay {
+      0% {
+        transform: translateX(-115%);
+        opacity: 0;
+      }
+      14% {
+        opacity: 1;
+      }
+      86% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(440%);
+        opacity: 0;
+      }
+    }
+
+    .top-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 36%;
+      min-width: 190px;
+      height: 3.5px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(234, 179, 8, 0.45) 18%,
+        rgba(250, 204, 21, 0.92) 48%,
+        rgba(254, 240, 138, 1) 66%,
+        rgba(234, 179, 8, 0.6) 86%,
+        transparent 100%
+      );
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.92), 0 0 8px rgba(234, 179, 8, 0.85);
+      pointer-events: none;
+      animation: headerYellowSweepOneWay 7.2s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .top-header::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -2px;
+        width: 34%;
+        min-width: 170px;
+        height: 3.5px;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(234, 179, 8, 0.5) 18%,
+          rgba(250, 204, 21, 0.95) 48%,
+          rgba(254, 240, 138, 1) 66%,
+          rgba(234, 179, 8, 0.65) 86%,
+          transparent 100%
+        );
+        box-shadow: 0 0 18px rgba(250, 204, 21, 0.95), 0 0 8px rgba(234, 179, 8, 0.85);
+        pointer-events: none;
+        animation: headerYellowSweepOneWay 3.5s linear infinite;
+      }
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 16px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Borderless header crest — zero square/box/frame/corner brackets */
+    .header-crest-plain {
+      width: 52px;
+      height: 52px;
+      background: transparent;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      border-radius: 0;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .header-crest-svg {
+      width: 46px;
+      height: 46px;
+      color: var(--accent-gold);
+      filter: drop-shadow(0 0 10px rgba(234, 179, 8, 0.25));
+    }
+
+    .header-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      line-height: 1.15;
+    }
+
+    .header-motto {
+      margin: 5px 0 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .live-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 0 14px;
+    }
+
+    .nav-scroll-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-card);
+      color: var(--accent-gold);
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-scroll-btn:hover:not(:disabled) {
+      background-color: var(--bg-elevated);
+      border-color: var(--accent-gold);
+    }
+
+    .nav-scroll-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 2px 4px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .nav-bar::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      background-color: var(--bg-elevated);
+      border-color: var(--accent-amber);
+      color: var(--accent-gold);
+    }
+
+    .nav-tab.active {
+      background-color: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: var(--bg-void);
+    }
+
+    /* Ready-to-swap image slot with automatic SVG fallback */
+    .tab-logo-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+
+    .tab-logo-img {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+      display: none;
+    }
+
+    .tab-logo-img.has-custom-src {
+      display: inline-block;
+    }
+
+    .tab-fallback-svg {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+    }
+
+    .tab-logo-img.has-custom-src + .tab-fallback-svg {
+      display: none;
+    }
+
+    /* =====================================================================
+       5. MAIN CONTENT, OVERVIEW TOTALS, QUOTA/PROMO, STATUS COLORS & TIERS
+       ===================================================================== */
+    .main-content {
+      padding: 22px 0 56px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    #logisticLoginForm button[type="submit"] {
+  align-self: flex-end;
+  width: auto;
+}
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .card-title::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      background-color: var(--accent-amber);
+      flex-shrink: 0;
+    }
+
+    .totals-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 1120px) {
+      .totals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .totals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 460px) {
+      .totals-grid { grid-template-columns: 1fr; }
+    }
+
+    .total-tile {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px 16px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .total-tile:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .total-tile-label {
+      margin-top: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .total-tile-value {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .overview-summary-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .overview-bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 1080px) {
+      .overview-bottom-grid { grid-template-columns: 1fr; }
+    }
+
+    .overview-subtable {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .overview-subtable th {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0 6px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+    }
+
+    .overview-subtable td {
+      padding: 11px 6px;
+      border-bottom: 1px solid rgba(35, 47, 68, 0.55);
+      font-size: 12.5px;
+      vertical-align: middle;
+    }
+
+    .overview-subtable tr:last-child td {
+      border-bottom: none;
+    }
+
+    .unit-link-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-align: left;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      cursor: pointer;
+      line-height: 1.3;
+    }
+
+    .unit-link-btn:hover {
+      color: var(--accent-gold);
+      text-decoration: underline;
+    }
+
+    .done-meter-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .done-meter-track {
+      width: 54px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--bg-void);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .done-meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3b82f6 0%, var(--accent-gold) 100%);
+    }
+
+    .performer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 6px;
+      border-bottom: 1px solid rgba(35, 47, 68, 0.55);
+    }
+
+    .performer-row:last-child {
+      border-bottom: none;
+    }
+
+    .performer-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .performer-idx {
+      width: 16px;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--accent-gold);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .perf-green-pill {
+      display: inline-block;
+      background-color: #16a34a;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 150px;
+    }
+
+    .attention-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 6px;
+      border-bottom: 1px solid rgba(35, 47, 68, 0.55);
+    }
+
+    .attention-row:last-child {
+      border-bottom: none;
+    }
+
+    .attn-red-pill {
+      display: inline-block;
+      background-color: #dc2626;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 3px;
+      max-width: 150px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .attn-unit-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .attn-zero-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background-color: #dc2626;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .ref-grid { grid-template-columns: 1fr; }
+    }
+
+    .info-box {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px 15px;
+    }
+
+    .info-box-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 8px;
+    }
+
+    .info-box-copy {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tier-block {
+      margin-top: 16px;
+    }
+
+    .tier-block:first-child {
+      margin-top: 0;
+    }
+
+    .tier-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 13px;
+      border-radius: 8px 8px 0 0;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-bottom: 2px solid var(--accent-amber);
+    }
+
+    .tier-title {
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .tier-block .table-box {
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 auto;
+    }
+
+    .ctrl-input, .ctrl-select {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .ctrl-input::placeholder { color: var(--text-muted); }
+
+    .ctrl-input:focus, .ctrl-select:focus {
+      background-color: var(--bg-hover);
+      border-color: var(--accent-amber);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background-color: var(--accent-gold);
+      color: var(--bg-void);
+      border: 1px solid var(--accent-gold);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-gold:hover { background-color: var(--accent-amber); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--accent-amber);
+      color: var(--accent-gold);
+    }
+
+    .btn-red {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      border-radius: 7px;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-red:hover { background-color: rgba(239, 68, 68, 0.28); }
+
+    .pill-counter {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .rank-badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .rank-insignia-img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .rank-insignia-fallback {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      color: var(--accent-gold);
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .st-green { background-color: var(--status-green-bg); color: var(--status-green-text); border-color: var(--status-green-border); }
+    .st-green .status-dot { background-color: #22c55e; }
+
+    .st-amber { background-color: var(--status-amber-bg); color: var(--status-amber-text); border-color: var(--status-amber-border); }
+    .st-amber .status-dot { background-color: #f59e0b; }
+
+    .st-red { background-color: var(--status-red-bg); color: var(--status-red-text); border-color: var(--status-red-border); }
+    .st-red .status-dot { background-color: #ef4444; }
+
+    .st-blue { background-color: var(--status-blue-bg); color: var(--status-blue-text); border-color: var(--status-blue-border); }
+    .st-blue .status-dot { background-color: #3b82f6; }
+
+    .st-purple { background-color: var(--status-purple-bg); color: var(--status-purple-text); border-color: var(--status-purple-border); }
+    .st-purple .status-dot { background-color: #a855f7; }
+
+    .status-select {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      outline: none;
+      border: 1px solid transparent;
+    }
+
+    .status-select option {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    .table-box {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+    }
+
+    table.roster-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    table.roster-table th {
+      background-color: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 11px;
+      border-bottom: 2px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    table.roster-table td {
+      padding: 9px 11px;
+      font-size: 13px;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+
+    table.roster-table tbody tr:nth-child(even) {
+      background-color: rgba(22, 30, 45, 0.45);
+    }
+
+    table.roster-table tbody tr:hover {
+      background-color: rgba(245, 158, 11, 0.07);
+    }
+
+    /* Subtle status tinting on roster rows */
+    table.roster-table tbody tr.row-st-green {
+      box-shadow: inset 3px 0 0 rgba(34, 197, 94, 0.72);
+    }
+    table.roster-table tbody tr.row-st-purple {
+      box-shadow: inset 3px 0 0 rgba(168, 85, 247, 0.72);
+    }
+    table.roster-table tbody tr.row-st-amber {
+      box-shadow: inset 3px 0 0 rgba(245, 158, 11, 0.78);
+    }
+    table.roster-table tbody tr.row-st-blue {
+      box-shadow: inset 3px 0 0 rgba(59, 130, 246, 0.72);
+    }
+    table.roster-table tbody tr.row-st-red {
+      box-shadow: inset 3px 0 0 rgba(239, 68, 68, 0.82);
+      background-color: rgba(239, 68, 68, 0.05);
+    }
+
+    .day-val {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .day-val.active-pts {
+      color: var(--accent-gold);
+      font-weight: 800;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    .points-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 0.8fr 0.85fr 1.3fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    @media (max-width: 1080px) {
+      .points-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .points-grid { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .preview-box {
+      margin-top: 8px;
+      padding: 9px 13px;
+      border-radius: 8px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .toast-box {
+      padding: 11px 15px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .toast-box.toast-ok {
+      border-color: rgba(34, 197, 94, 0.55);
+      background-color: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+    }
+
+    .toast-box.toast-err {
+      border-color: rgba(239, 68, 68, 0.6);
+      background-color: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background-color: rgba(6, 8, 12, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 720px;
+      background-color: var(--bg-card);
+      border: 2px solid var(--accent-amber);
+      border-radius: 14px;
+      padding: 20px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    }
+
+    .mini-num {
+      width: 56px;
+      padding: 4px 6px;
+      background-color: var(--bg-void);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .mini-sel {
+      padding: 4px 6px;
+      background-color: var(--bg-void);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      color: var(--text-primary);
+      font-size: 12px;
+    }
+
+    .subtab-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .subtab-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .subtab-btn.active {
+      background-color: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: var(--bg-void);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- INTRO SCREEN (#intro-screen) WITH REACHABLE CIRCULAR SCANNER TRIGGER -->
+  <!-- ===================================================================== -->
+  <section id="intro-screen" aria-label="SWAT Tactical Entry Screen">
+    <div class="intro-card">
+      <div class="intro-top-meta">
+        <span class="intro-badge mono">
+          <span class="pulse-dot"></span>
+          <span>LOCAL STORAGE PERSISTENCE</span>
+        </span>
+      </div>
+
+      <div class="intro-hero">
+        <div class="intro-crest-plain" aria-hidden="true">
+          <img src="swat-logo.png.png" alt="Logo" class="intro-crest-img" />
+        </div>
+        <div>
+          <h2 class="intro-title" style="flex-direction:column; align-items:flex-start; gap:6px;">
+            <span>SPECIAL WEAPON AND TACTICS</span>
+            <span class="db-pill">DATABASE</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="swat-intro-rule" aria-hidden="true"></div>
+
+      <div class="intro-trigger-zone" data-trigger-breach="true">
+        <div
+          id="scannerOuterRing"
+          class="scanner-outer-ring"
+          role="button"
+          tabindex="0"
+          data-trigger-breach="true"
+          aria-label="Engage tactical scanner to enter SWAT Database"
+        >
+          <button
+            type="button"
+            id="scannerCoreBtn"
+            data-trigger-breach="true"
+            aria-label="Engage scanner core"
+            title="Initiate Tactical Breach"
+            onclick="if (window.__SWAT_TRIGGER_BREACH__) window.__SWAT_TRIGGER_BREACH__(event);"
+          >
+            <svg class="scanner-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="32" cy="32" r="23" stroke-width="1.6" stroke-dasharray="6 4" opacity="0.85" />
+              <polygon points="32,12 49,22 49,42 32,52 15,42 15,22" stroke-width="1.8" />
+              <circle cx="32" cy="32" r="9.5" stroke-width="2" />
+              <circle cx="32" cy="32" r="3.2" fill="currentColor" stroke="none" />
+              <path d="M32 5v5M32 54v5M5 32h5M54 32h5" stroke-width="2" />
+            </svg>
+          </button>
+        </div>
+        <div class="intro-trigger-caption mono" data-trigger-breach="true">ENGAGE TACTICAL SCANNER</div>
+        <div class="intro-trigger-sub mono">CLICK, TAP, OR PRESS ENTER · 10S BREACH</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 10-SECOND BREACH TRANSITION (#breach-transition)                     -->
+  <!-- ===================================================================== -->
+  <div id="breach-transition" aria-hidden="true">
+    <div class="breach-shutter-top"></div>
+    <div class="breach-shutter-bottom"></div>
+
+    <div class="breach-center-emblem">
+      <div id="breachCrestContainer" aria-hidden="true">
+  <img
+    id="breachCustomLogoImg"
+    class="breach-logo-img has-custom-src"
+    src="swat-logo.png.png"
+    alt="SWAT Database transition emblem"
+    style="display: block;"
+/>
+      </div>
+      <div class="breach-title mono">SWAT DATABASE</div>
+      <div class="breach-progress-track">
+        <div id="breachProgressFill" class="breach-progress-fill"></div>
+      </div>
+      <div id="breachStatusLabel" class="breach-status-label mono">INITIATING BREACH · 10S</div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN APPLICATION (#main-app)                                          -->
+  <!-- ===================================================================== -->
+  <div id="main-app">
+    <header class="top-header">
+      <div class="wrap">
+        <div class="header-top">
+        <div class="brand-lockup">
+  <img
+    src="swat-logo.png.png"
+    alt="SWAT Database Header Logo"
+    class="header-swat-logo"
+  />
+  <div>
+    <h1 class="header-title">
+      <span>SPECIAL WEAPON AND TACTICS</span>
+      <span class="db-pill">DATABASE</span>
+    </h1>
+    <p class="header-motto">DEFICIRE NON LICET, FAILURE IS NOT AN OPTION</p>
+  </div>
+</div>
+
+          <div class="header-actions">
+            <div class="live-chip mono">
+              <span class="pulse-dot"></span>
+              <span>LOCALSTORAGE ACTIVE</span>
+            </div>
+            <button type="button" id="openTotalsBtn" class="btn-gold">Σ TOTALS</button>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button type="button" id="navScrollLeft" class="nav-scroll-btn" title="Scroll tabs left" aria-label="Scroll tabs left">
+            <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <nav id="navTabs" class="nav-bar" aria-label="SWAT Tactical Navigation Tabs"></nav>
+          <button type="button" id="navScrollRight" class="nav-scroll-btn" title="Scroll tabs right" aria-label="Scroll tabs right">
+            <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="wrap">
+        <div id="toastBanner" class="toast-box hidden" role="status" aria-live="polite">
+          <span id="toastText"></span>
+          <button type="button" id="toastClose" class="btn-ghost" style="padding:3px 9px; font-size:11px;">Dismiss</button>
+        </div>
+        <div id="tabContent"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SIGMA TOTALS MODAL                                                    -->
+  <!-- ===================================================================== -->
+  <div id="totalsModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="totalsModalTitle">
+    <div class="modal-panel">
+      <div class="card-head">
+        <h3 id="totalsModalTitle" class="card-title">Σ TOTALS — UNIT &amp; DIVISION SUMMARY</h3>
+        <button type="button" id="closeTotalsModalBtn" class="btn-ghost">Close</button>
+      </div>
+      <div id="totalsModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LOGISTIC PERSONNEL MODAL (ADD / EDIT)                                 -->
+  <!-- ===================================================================== -->
+  <div id="personnelModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="personnelModalTitle">
+    <div class="modal-panel">
+      <div class="card-head">
+        <h3 id="personnelModalTitle" class="card-title">LOGISTIC OFFICER — PERSONNEL RECORD</h3>
+        <button type="button" id="closePersonnelModalBtn" class="btn-ghost">Close</button>
+      </div>
+      <form id="personnelForm" class="stack" style="gap:14px;">
+        <input type="hidden" id="pmOriginalName" />
+        <div class="form-grid">
+          <div class="field">
+            <label class="field-label" for="pmName">ROBLOX USERNAME</label>
+            <input type="text" id="pmName" class="ctrl-input" required minlength="5" maxlength="20" placeholder="e.g. RNGL_R2WO" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="pmDivRank">DIVISION RANK</label>
+            <select id="pmDivRank" class="ctrl-select"></select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="pmUnit">UNIT</label>
+            <select id="pmUnit" class="ctrl-select"></select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="pmPosition">COMPANY POSITION</label>
+            <select id="pmPosition" class="ctrl-select"></select>
+          </div>
+        </div>
+        <div class="form-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <div class="field">
+            <label class="field-label" for="pmJoinDate">JOIN DATE</label>
+            <input type="date" id="pmJoinDate" class="ctrl-input" required />
+          </div>
+          <div class="field">
+            <label class="field-label" for="pmStatus">STATUS</label>
+            <select id="pmStatus" class="ctrl-select">
+              <option value="Active / Pass">Active / Pass</option>
+              <option value="Active / Staff">Active / Staff</option>
+              <option value="LOA">LOA</option>
+              <option value="Suspended">Suspended</option>
+              <option value="Warning">Warning</option>
+              <option value="Failed">Failed</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="pmOfficer">LOGISTIC OFFICER</label>
+            <input type="text" id="pmOfficer" class="ctrl-input" required placeholder="e.g. RNGL_R2WO" />
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" id="cancelPersonnelModalBtn" class="btn-ghost">Cancel</button>
+          <button type="submit" id="savePersonnelModalBtn" class="btn-gold">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION SCRIPT (LOCALSTORAGE PERSISTENCE & TACTICAL LOGIC)       -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const BREACH_DURATION_MS = 10000;
+      const LOGISTIC_ACCESS_CODE = 'SWAT-LOG-2026-1203';
+
+      const STORAGE_KEYS = {
+        ROSTER: 'swat_db_standalone_roster_v1',
+        DAILY_POINTS: 'swat_db_standalone_daily_points_v1',
+        AUDIT_LOGS: 'swat_db_standalone_audit_logs_v1',
+        ACTIVE_TAB: 'swat_db_standalone_active_tab_v1',
+        LOGISTIC_AUTH: 'swat_db_standalone_logistic_auth_v1',
+        LOGISTIC_OFFICER: 'swat_db_standalone_logistic_officer_v1',
+        TAB_LOGOS: 'swat_db_standalone_tab_logos_v1',
+        BREACH_LOGO: 'swat_db_standalone_breach_logo_v1',
+        RANK_BADGES: 'swat_db_standalone_rank_badges_v1',
+        WEEK_CYCLE: 'swat_db_standalone_week_cycle_v1'
+      };
+
+      const NAV_TABS = [
+        { id: 'OVERVIEW', label: 'OVERVIEW', kind: 'overview', defaultLogoSrc: '' },
+        { id: 'INFORMATION', label: 'INFORMATION', kind: 'information', defaultLogoSrc: '' },
+        { id: 'SWAT HIGH COMMAND/RANK', label: 'SWAT HIGH COMMAND/RANK', kind: 'command', unitKey: 'SWAT HIGH COMMAND/RANK', defaultLogoSrc: 'srt.png' },
+        { id: 'HOSTAGE RESCUE TEAM', label: 'HOSTAGE RESCUE TEAM', kind: 'company', unitKey: 'HRT', defaultLogoSrc: 'hrt.png' },
+        { id: 'TACTICAL MOTORCYCLE RIDING UNIT', label: 'TACTICAL MOTORCYCLE RIDING UNIT', kind: 'company', unitKey: 'TMRU', defaultLogoSrc: 'tmru.png' },
+        { id: 'SPECIAL RESPONSE TEAM', label: 'SPECIAL RESPONSE TEAM', kind: 'company', unitKey: 'SRT', defaultLogoSrc: 'hicom.png' },
+        { id: 'TACTICAL INTERVENTION AND CONTROL', label: 'TACTICAL INTERVENTION AND CONTROL', kind: 'company', unitKey: 'TIC', defaultLogoSrc: 'tic.png' },
+        { id: 'BSWOC ACADEMY', label: 'BSWOC ACADEMY', kind: 'academy', unitKey: 'BSWOC ACADEMY', defaultLogoSrc: 'bisoc.png' },
+        { id: 'LOGISTIC OFFICER', label: 'LOGISTIC OFFICER', kind: 'logistic', defaultLogoSrc: '' }
+      ];
+
+      const UNITS = [
+        'SWAT HIGH COMMAND/RANK',
+        'BSWOC ACADEMY',
+        'HRT',
+        'TMRU',
+        'SRT',
+        'TIC'
+      ];
+
+      const COMPANY_POSITIONS = [
+        'Director',
+        'Deputy Director',
+        'Chief of Operation',
+        'Vice Chief of Operation',
+        'Intelligence Commanding Officer',
+        'Course Director',
+        'Company Commanding Officer',
+        'Company Executive Officer',
+        'Detachment Commanding Officer',
+        'Company Head Instructor',
+        'Company Instructor',
+        'Company Junior Instructor',
+        'Personnel',
+        'BSWOC GRAD',
+        'Cadet'
+      ];
+
+      const DIVISION_RANKS = [
+        'P/MGEN',
+        'P/BGEN',
+        'P/COL',
+        'P/LTCOL',
+        'P/MAJ',
+        'P/CPT',
+        'P/LT',
+        'P/EMS',
+        'P/CMS',
+        'P/SMS',
+        'P/SS',
+        'P/CPL',
+        'PAT'
+      ];
+
+      const POSITION_RANK_MAP = {
+        'Director': 'P/MGEN',
+        'Deputy Director': 'P/BGEN',
+        'Chief of Operation': 'P/COL',
+        'Vice Chief of Operation': 'P/LTCOL',
+        'Intelligence Commanding Officer': 'P/LTCOL',
+        'Course Director': 'P/MAJ',
+        'Company Commanding Officer': 'P/MAJ',
+        'Company Executive Officer': 'P/CPT',
+        'Detachment Commanding Officer': 'P/LT',
+        'Company Head Instructor': 'P/EMS',
+        'Company Instructor': 'P/CMS',
+        'Company Junior Instructor': 'P/SMS',
+        'Personnel': 'PAT',
+        'BSWOC GRAD': 'P/CPL',
+        'Cadet': 'PAT'
+      };
+
+      const STATUS_OPTIONS = [
+        'Active / Pass',
+        'Active / Staff',
+        'LOA',
+        'Suspended',
+        'Warning',
+        'Failed'
+      ];
+
+      const DAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+
+      const EVENT_POINT_VALUES = [
+        { event: 'Combat Training', pts: 25 },
+        { event: 'Unit/Wide Patrol', pts: 30 },
+        { event: 'Physical Training', pts: 20 },
+        { event: 'Checkpoint', pts: 20 },
+        { event: 'Inspection', pts: 15 },
+        { event: 'Fun events', pts: 15 },
+        { event: 'Deployments', pts: 30 },
+        { event: '30 Minute duty', pts: 15 },
+        { event: '1+ Hour duty', pts: 30 },
+        { event: 'Selection', pts: 25 },
+        { event: 'Company Selection', pts: 25 },
+        { event: 'BSWOC PHASE', pts: 25 },
+        { event: 'Milsim Event', pts: 30 }
+      ];
+
+      const DEFAULT_ROSTER = [
+        {
+          name: 'RNGL_R2WO',
+          divRank: 'P/MGEN',
+          unit: 'SWAT HIGH COMMAND/RANK',
+          position: 'Director',
+          tierOverride: 'HIGH COMMAND',
+          joinDate: '2025-01-10',
+          status: 'Active / Staff',
+          dailyPoints: [30, 30, 30, 30, 30, 0, 0]
+        },
+        {
+          name: 'Valkyrie_SWAT',
+          divRank: 'P/BGEN',
+          unit: 'SWAT HIGH COMMAND/RANK',
+          position: 'Deputy Director',
+          tierOverride: 'HIGH COMMAND',
+          joinDate: '2025-02-04',
+          status: 'Active / Staff',
+          dailyPoints: [25, 25, 20, 25, 20, 0, 0]
+        },
+        {
+          name: 'hades20141',
+          divRank: 'P/MAJ',
+          unit: 'HRT',
+          position: 'Company Commanding Officer',
+          tierOverride: 'MIDDLE RANK',
+          joinDate: '2025-03-12',
+          status: 'Active / Pass',
+          dailyPoints: [30, 30, 30, 20, 10, 0, 0]
+        },
+        {
+          name: 'Leon_En164',
+          divRank: 'P/CPL',
+          unit: 'TMRU',
+          position: 'BSWOC GRAD',
+          tierOverride: 'PERSONNEL / CADET',
+          joinDate: '2025-04-02',
+          status: 'Active / Pass',
+          dailyPoints: [20, 20, 20, 15, 0, 0, 0]
+        },
+        {
+          name: 'Dlmndoo',
+          divRank: 'PAT',
+          unit: 'HRT',
+          position: 'Personnel',
+          tierOverride: 'PERSONNEL / CADET',
+          joinDate: '2025-05-01',
+          status: 'Warning',
+          dailyPoints: [0, 0, 0, 0, 0, 0, 0]
+        }
+      ];
+
+      const DEFAULT_AUDIT_LOGS = [
+        {
+          ts: '2025-05-01 08:00:00',
+          officer: 'SYSTEM',
+          action: 'DATABASE INIT',
+          target: 'SWAT ROSTER',
+          detail: 'Initialized localStorage tactical roster and weekly cycle.'
+        }
+      ];
+
+      const state = {
+        roster: [],
+        dailyPoints: {},
+        auditLogs: [],
+        tabLogos: {},
+        rankBadges: {},
+        breachLogoSrc: '',
+        weekCycle: {
+          startDate: '',
+          endDate: '',
+          lastResetCycleKey: '',
+          autoResetEnabled: true
+        },
+        activeTab: 'OVERVIEW',
+        unitSubTab: 'ROSTER',
+        unitSearch: '',
+        unitStatusFilter: 'ALL',
+        logisticAuthenticated: false,
+        logisticOfficerName: '',
+        breachActive: false,
+        breachTimers: [],
+        breachInterval: null,
+        breachRafId: null
+      };
+
+      let cloudListenerAttached = false;
+      let lastCloudUpdatedAt = 0;
+
+      function normalizeDailyPoints(raw) {
+        if (!Array.isArray(raw)) return [0, 0, 0, 0, 0, 0, 0];
+        const out = [];
+        for (let i = 0; i < 7; i++) {
+          const val = Number(raw[i]);
+          out.push(Number.isFinite(val) && val >= 0 ? Math.round(val) : 0);
+        }
+        return out;
+      }
+
+      function normalizePosition(pos) {
+        if (typeof pos === 'string' && COMPANY_POSITIONS.includes(pos.trim())) {
+          return pos.trim();
+        }
+        return 'Personnel';
+      }
+
+      function normalizeDivRank(rank, pos) {
+        if (typeof rank === 'string' && DIVISION_RANKS.includes(rank.trim())) {
+          return rank.trim();
+        }
+        const aligned = POSITION_RANK_MAP[normalizePosition(pos)];
+        return aligned && DIVISION_RANKS.includes(aligned) ? aligned : 'PAT';
+      }
+
+      function getSubSectionsForUnit(unitName) {
+        if (unitName === 'SWAT HIGH COMMAND/RANK') {
+          return ['HIGH COMMAND', 'HIGH RANK'];
+        }
+        if (unitName === 'BSWOC ACADEMY') {
+          return ['BSWOC GRAD', 'BSWOC Cadet'];
+        }
+        return ['MIDDLE RANK', 'STAFF', 'PERSONNEL'];
+      }
+
+      function classifyMemberTier(member, unitName) {
+        const rank = (member && member.divRank) || '';
+        const pos = (member && member.position) || '';
+
+        if (unitName === 'SWAT HIGH COMMAND/RANK') {
+          if (['Director', 'Deputy Director'].includes(pos)) {
+            return 'HIGH COMMAND';
+          }
+          if (['Chief of Operation', 'Vice Chief of Operation', 'Intelligence Commanding Officer', 'Course Director'].includes(pos)) {
+            return 'HIGH RANK';
+          }
+          if (['P/MGEN', 'P/BGEN'].includes(rank)) {
+            return 'HIGH COMMAND';
+          }
+          return 'HIGH RANK';
+        }
+
+        if (unitName === 'BSWOC ACADEMY') {
+          if (pos === 'Cadet' || rank === 'PAT') {
+            return 'BSWOC Cadet';
+          }
+          return 'BSWOC GRAD';
+        }
+
+        if (['Company Commanding Officer', 'Company Executive Officer'].includes(pos)) {
+          return 'MIDDLE RANK';
+        }
+        if (['Detachment Commanding Officer', 'Company Head Instructor', 'Company Instructor', 'Company Junior Instructor'].includes(pos)) {
+          return 'STAFF';
+        }
+        if (pos === 'Personnel') {
+          return 'PERSONNEL';
+        }
+        return 'PERSONNEL';
+      }
+
+      function getDefaultWeekCycleBounds() {
+        const now = new Date();
+        const dayOfWeek = now.getDay();
+        const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+        const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday);
+        const sunday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 6);
+        const pad = n => String(n).padStart(2, '0');
+        const fmt = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+        return {
+          startDate: fmt(monday),
+          endDate: fmt(sunday),
+          lastResetCycleKey: '',
+          autoResetEnabled: true
+        };
+      }
+
+      function parseDateStartLocal(dateStr) {
+        if (!dateStr || typeof dateStr !== 'string') return null;
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr.trim());
+        if (!m) return null;
+        return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 0, 0, 0, 0);
+      }
+
+      function parseDateEndLocal(dateStr) {
+        if (!dateStr || typeof dateStr !== 'string') return null;
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr.trim());
+        if (!m) return null;
+        return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 23, 59, 59, 999);
+      }
+
+      function getWeekCycleKey(cycle) {
+        return `${cycle.startDate || ''}__${cycle.endDate || ''}`;
+      }
+
+      function performWeeklyPointsReset(reasonDetail, officerOverride) {
+        state.roster.forEach(m => {
+          const zeros = [0, 0, 0, 0, 0, 0, 0];
+          m.dailyPoints = zeros;
+          state.dailyPoints[m.name] = [...zeros];
+        });
+        const cycleKey = getWeekCycleKey(state.weekCycle);
+        state.weekCycle.lastResetCycleKey = cycleKey;
+        appendAuditLog(
+          'WEEKLY AUTO-RESET',
+          `${state.weekCycle.startDate} to ${state.weekCycle.endDate}`,
+          reasonDetail || `All operative weekly points reset to 0 after cycle end (${state.weekCycle.endDate}).`,
+          officerOverride || 'SYSTEM AUTO-RESET'
+        );
+        saveLocalState();
+      }
+
+      function evaluateWeeklyCycleReset(notifyUser) {
+        const cycle = state.weekCycle;
+        if (!cycle || cycle.autoResetEnabled === false) return false;
+        const endDt = parseDateEndLocal(cycle.endDate);
+        if (!endDt) return false;
+
+        const now = new Date();
+        const cycleKey = getWeekCycleKey(cycle);
+        if (now.getTime() > endDt.getTime() && cycle.lastResetCycleKey !== cycleKey) {
+          performWeeklyPointsReset(
+            `Cycle ended on ${cycle.endDate} (${cycle.startDate} to ${cycle.endDate}); points automatically reset to 0.`,
+            'SYSTEM AUTO-RESET'
+          );
+          if (notifyUser) {
+            showToast(`Weekly cycle ended (${cycle.endDate}). All operative points have been auto-reset to 0.`, 'ok');
+          }
+          return true;
+        }
+        return false;
+      }
+
+      function loadLocalState() {
+        let rosterData = null;
+        let pointsData = null;
+        let logsData = null;
+        let logosData = null;
+        let cycleData = null;
+
+        try {
+          const r = localStorage.getItem(STORAGE_KEYS.ROSTER);
+          if (r) rosterData = JSON.parse(r);
+        } catch (_) {}
+
+        try {
+          const p = localStorage.getItem(STORAGE_KEYS.DAILY_POINTS);
+          if (p) pointsData = JSON.parse(p);
+        } catch (_) {}
+
+        try {
+          const l = localStorage.getItem(STORAGE_KEYS.AUDIT_LOGS);
+          if (l) logsData = JSON.parse(l);
+        } catch (_) {}
+
+        try {
+          const t = localStorage.getItem(STORAGE_KEYS.TAB_LOGOS);
+          if (t) logosData = JSON.parse(t);
+        } catch (_) {}
+
+        try {
+          const rb = localStorage.getItem(STORAGE_KEYS.RANK_BADGES);
+          if (rb) state.rankBadges = JSON.parse(rb) || {};
+        } catch (_) {}
+
+        try {
+          const b = localStorage.getItem(STORAGE_KEYS.BREACH_LOGO);
+          if (b) state.breachLogoSrc = String(b).trim();
+        } catch (_) {}
+
+        try {
+          const w = localStorage.getItem(STORAGE_KEYS.WEEK_CYCLE);
+          if (w) cycleData = JSON.parse(w);
+        } catch (_) {}
+
+        if (Array.isArray(rosterData) && rosterData.length > 0) {
+          state.roster = rosterData.map(item => {
+            const pos = normalizePosition(item.position);
+            return {
+              name: String(item.name || 'UNKNOWN_OPERATIVE').trim(),
+              divRank: normalizeDivRank(item.divRank, pos),
+              unit: UNITS.includes(item.unit) ? item.unit : 'HRT',
+              position: pos,
+              tierOverride: item.tierOverride || '',
+              joinDate: item.joinDate || '2025-01-01',
+              status: STATUS_OPTIONS.includes(item.status) ? item.status : 'Active / Pass',
+              dailyPoints: normalizeDailyPoints(item.dailyPoints)
+            };
+          });
+        } else {
+          state.roster = DEFAULT_ROSTER.map(m => ({ ...m, dailyPoints: [...m.dailyPoints] }));
+        }
+
+        state.dailyPoints = pointsData && typeof pointsData === 'object' ? pointsData : {};
+        state.roster.forEach(m => {
+          if (Array.isArray(state.dailyPoints[m.name])) {
+            m.dailyPoints = normalizeDailyPoints(state.dailyPoints[m.name]);
+          } else {
+            m.dailyPoints = normalizeDailyPoints(m.dailyPoints);
+          }
+        });
+
+        state.auditLogs = Array.isArray(logsData) ? logsData : [...DEFAULT_AUDIT_LOGS];
+        state.tabLogos = logosData && typeof logosData === 'object' ? logosData : {};
+        state.rankBadges = state.rankBadges && typeof state.rankBadges === 'object' ? state.rankBadges : {};
+
+        const fallbackCycle = getDefaultWeekCycleBounds();
+        if (cycleData && typeof cycleData === 'object') {
+          state.weekCycle = {
+            startDate: cycleData.startDate || fallbackCycle.startDate,
+            endDate: cycleData.endDate || fallbackCycle.endDate,
+            lastResetCycleKey: cycleData.lastResetCycleKey || '',
+            autoResetEnabled: cycleData.autoResetEnabled !== false
+          };
+        } else {
+          state.weekCycle = fallbackCycle;
+        }
+
+        try {
+          const savedTab = localStorage.getItem(STORAGE_KEYS.ACTIVE_TAB);
+          if (savedTab && NAV_TABS.some(t => t.id === savedTab)) {
+            state.activeTab = savedTab;
+          }
+          state.logisticAuthenticated = localStorage.getItem(STORAGE_KEYS.LOGISTIC_AUTH) === 'true';
+          const savedOfficer = localStorage.getItem(STORAGE_KEYS.LOGISTIC_OFFICER);
+          state.logisticOfficerName = state.logisticAuthenticated && savedOfficer ? savedOfficer : '';
+        } catch (_) {}
+      }
+
+      function saveLocalState() {
+        try {
+          state.roster.forEach(m => {
+            state.dailyPoints[m.name] = normalizeDailyPoints(m.dailyPoints);
+          });
+          localStorage.setItem(STORAGE_KEYS.ROSTER, JSON.stringify(state.roster));
+          localStorage.setItem(STORAGE_KEYS.DAILY_POINTS, JSON.stringify(state.dailyPoints));
+          localStorage.setItem(STORAGE_KEYS.AUDIT_LOGS, JSON.stringify(state.auditLogs));
+          localStorage.setItem(STORAGE_KEYS.ACTIVE_TAB, state.activeTab);
+          localStorage.setItem(STORAGE_KEYS.LOGISTIC_AUTH, String(state.logisticAuthenticated));
+          localStorage.setItem(STORAGE_KEYS.TAB_LOGOS, JSON.stringify(state.tabLogos));
+          localStorage.setItem(STORAGE_KEYS.RANK_BADGES, JSON.stringify(state.rankBadges));
+          localStorage.setItem(STORAGE_KEYS.WEEK_CYCLE, JSON.stringify(state.weekCycle));
+          if (state.breachLogoSrc) {
+            localStorage.setItem(STORAGE_KEYS.BREACH_LOGO, state.breachLogoSrc);
+          } else {
+            localStorage.removeItem(STORAGE_KEYS.BREACH_LOGO);
+          }
+          if (state.logisticAuthenticated && state.logisticOfficerName) {
+            localStorage.setItem(STORAGE_KEYS.LOGISTIC_OFFICER, state.logisticOfficerName);
+          } else {
+            localStorage.removeItem(STORAGE_KEYS.LOGISTIC_OFFICER);
+          }
+
+          if (typeof window.saveCloudState === 'function') {
+            window.saveCloudState({
+              roster: state.roster,
+              dailyPoints: state.dailyPoints,
+              auditLogs: state.auditLogs,
+              tabLogos: state.tabLogos,
+              rankBadges: state.rankBadges,
+              weekCycle: state.weekCycle,
+              breachLogoSrc: state.breachLogoSrc || null
+            });
+          }
+        } catch (_) {}
+      }
+
+      function attachCloudSync() {
+        if (cloudListenerAttached || typeof window.listenCloudState !== 'function') return;
+        cloudListenerAttached = true;
+
+        window.listenCloudState((cloudData) => {
+          if (!cloudData) return;
+          if (typeof cloudData.updatedAt === 'number' && cloudData.updatedAt <= lastCloudUpdatedAt) {
+            return;
+          }
+          if (typeof cloudData.updatedAt === 'number') {
+            lastCloudUpdatedAt = cloudData.updatedAt;
+          }
+
+          if (Array.isArray(cloudData.roster)) {
+            state.roster = cloudData.roster.map(item => {
+              const pos = normalizePosition(item.position);
+              return {
+                name: String(item.name || 'UNKNOWN_OPERATIVE').trim(),
+                divRank: normalizeDivRank(item.divRank, pos),
+                unit: UNITS.includes(item.unit) ? item.unit : 'HRT',
+                position: pos,
+                tierOverride: item.tierOverride || '',
+                joinDate: item.joinDate || '2025-01-01',
+                status: STATUS_OPTIONS.includes(item.status) ? item.status : 'Active / Pass',
+                dailyPoints: normalizeDailyPoints(item.dailyPoints)
+              };
+            });
+          }
+          if (cloudData.dailyPoints && typeof cloudData.dailyPoints === 'object') {
+            state.dailyPoints = cloudData.dailyPoints;
+          }
+          if (Array.isArray(cloudData.auditLogs)) {
+            state.auditLogs = cloudData.auditLogs;
+          }
+          if (cloudData.tabLogos && typeof cloudData.tabLogos === 'object') {
+            state.tabLogos = cloudData.tabLogos;
+          }
+          if (cloudData.rankBadges && typeof cloudData.rankBadges === 'object') {
+            state.rankBadges = cloudData.rankBadges;
+          }
+          if (cloudData.weekCycle && typeof cloudData.weekCycle === 'object') {
+            state.weekCycle = {
+              ...state.weekCycle,
+              ...cloudData.weekCycle
+            };
+          }
+          if ('breachLogoSrc' in cloudData) {
+            state.breachLogoSrc = cloudData.breachLogoSrc || '';
+          }
+
+          try {
+            localStorage.setItem(STORAGE_KEYS.ROSTER, JSON.stringify(state.roster));
+            localStorage.setItem(STORAGE_KEYS.DAILY_POINTS, JSON.stringify(state.dailyPoints));
+            localStorage.setItem(STORAGE_KEYS.AUDIT_LOGS, JSON.stringify(state.auditLogs));
+            localStorage.setItem(STORAGE_KEYS.TAB_LOGOS, JSON.stringify(state.tabLogos));
+            localStorage.setItem(STORAGE_KEYS.RANK_BADGES, JSON.stringify(state.rankBadges));
+            localStorage.setItem(STORAGE_KEYS.WEEK_CYCLE, JSON.stringify(state.weekCycle));
+          } catch (_) {}
+
+          renderNavTabs();
+          renderTabContent();
+        });
+      }
+
+      function appendAuditLog(action, target, detail, officerOverride) {
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const ts = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+        state.auditLogs.unshift({
+          ts,
+          officer: officerOverride || state.logisticOfficerName || 'AUTHENTICATED_OFFICER',
+          action,
+          target,
+          detail
+        });
+        if (state.auditLogs.length > 250) {
+          state.auditLogs = state.auditLogs.slice(0, 250);
+        }
+        saveLocalState();
+      }
+
+      function showToast(msg, type) {
+        const banner = document.getElementById('toastBanner');
+        const textEl = document.getElementById('toastText');
+        if (!banner || !textEl) return;
+        banner.classList.remove('hidden', 'toast-ok', 'toast-err');
+        if (type === 'ok') banner.classList.add('toast-ok');
+        if (type === 'err') banner.classList.add('toast-err');
+        textEl.textContent = msg;
+      }
+
+      function hideToast() {
+        const banner = document.getElementById('toastBanner');
+        if (banner) banner.classList.add('hidden');
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getWeeklyTotal(member) {
+        return normalizeDailyPoints(member.dailyPoints).reduce((sum, v) => sum + v, 0);
+      }
+
+      function getPositionRankIndex(position) {
+        const idx = COMPANY_POSITIONS.indexOf(position);
+        return idx === -1 ? COMPANY_POSITIONS.length : idx;
+      }
+
+      function getStatusTone(status) {
+        if (status === 'Active / Pass') return 'green';
+        if (status === 'Active / Staff') return 'purple';
+        if (status === 'Warning') return 'amber';
+        if (status === 'LOA') return 'blue';
+        return 'red';
+      }
+
+      function getStatusBadgeHtml(status) {
+        const tone = getStatusTone(status);
+        return `<span class="status-badge st-${tone}"><span class="status-dot"></span><span>${escapeHtml(status)}</span></span>`;
+      }
+
+      function getStatusSelectClass(status) {
+        return `status-select st-${getStatusTone(status)}`;
+      }
+
+      const RANK_BADGE_IMAGES = {
+        'P/MGEN': 'MGEN.png',
+        'P/BGEN': 'BGEN.png',
+        'P/COL': 'PCOL.png',
+        'P/LTCOL': 'LTCOL.png',
+        'P/MAJ': 'MAJ.png',
+        'P/CPT': 'PCPT.png',
+        'P/LT': 'PLT.png',
+        'P/EMS': 'PEMS.png',
+        'P/CMS': 'PCMS.png',
+        'P/SMS': 'PSMS.png',
+        'P/SS': 'PSSG.png',
+        'P/CPL': 'PCPL.png',
+        'PAT': 'PAT.png'
+      };
+
+      function getRankBadgeSrc(rank) {
+        const cleanRank = String(rank || 'PAT').trim();
+        if (state.rankBadges && typeof state.rankBadges[cleanRank] === 'string' && state.rankBadges[cleanRank].trim()) {
+          return state.rankBadges[cleanRank].trim();
+        }
+        return RANK_BADGE_IMAGES[cleanRank] || '';
+      }
+
+      function setRankBadgeSrc(rank, src) {
+        const cleanRank = String(rank || '').trim();
+        if (!cleanRank) return;
+        const cleanSrc = String(src || '').trim();
+        if (!state.rankBadges || typeof state.rankBadges !== 'object') {
+          state.rankBadges = {};
+        }
+        if (cleanSrc) {
+          state.rankBadges[cleanRank] = cleanSrc;
+        } else {
+          delete state.rankBadges[cleanRank];
+        }
+        saveLocalState();
+        renderTabContent();
+      }
+
+      function getDivisionRankHtml(rank) {
+        const cleanRank = String(rank || 'PAT').trim();
+        const badgeSrc = getRankBadgeSrc(cleanRank);
+        const rankFallbackGlyphMap = {
+          'P/MGEN': '★★',
+          'P/BGEN': '★',
+          'P/COL': '═',
+          'P/LTCOL': '▬',
+          'P/MAJ': '◆',
+          'P/CPT': '✚',
+          'P/LT': '▮',
+          'P/EMS': '⛨',
+          'P/CMS': '⇶',
+          'P/SMS': '⇵',
+          'P/SS': '⇪',
+          'P/CPL': '⌃',
+          'PAT': '◉'
+        };
+        const fallbackGlyph = rankFallbackGlyphMap[cleanRank] || '★';
+        const iconHtml = badgeSrc
+          ? `<img src="${escapeHtml(badgeSrc)}" alt="${escapeHtml(cleanRank)} insignia" class="rank-insignia-img" onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='inline-flex';" /><span class="rank-insignia-fallback" style="display:none;" aria-hidden="true">${escapeHtml(fallbackGlyph)}</span>`
+          : `<span class="rank-insignia-fallback" aria-hidden="true">${escapeHtml(fallbackGlyph)}</span>`;
+
+        return `
+          <span class="rank-badge-chip mono">
+            ${iconHtml}
+            <span>${escapeHtml(cleanRank)}</span>
+          </span>
+        `;
+      }
+
+      function applyBreachLogo(src) {
+        const img = document.getElementById('breachCustomLogoImg');
+        if (!img) return;
+        img.classList.add('has-custom-src');
+        img.style.display = 'block';
+      }
+
+      function initBreachLogoSlot() {
+        const img = document.getElementById('breachCustomLogoImg');
+        if (!img) return;
+        img.classList.add('has-custom-src');
+        img.style.display = 'block';
+      }
+
+      function renderNavTabs() {
+        const navEl = document.getElementById('navTabs');
+        if (!navEl) return;
+
+        navEl.innerHTML = NAV_TABS.map(tab => {
+          const isActive = state.activeTab === tab.id;
+          const logoSrc = (tab.defaultLogoSrc || '').trim();
+          const logoHtml = logoSrc
+            ? `<img src="${escapeHtml(logoSrc)}" alt="" class="tab-logo" />`
+            : '';
+
+          return `
+            <button
+              type="button"
+              class="nav-tab${isActive ? ' active' : ''}"
+              data-tab="${escapeHtml(tab.id)}"
+              aria-pressed="${isActive ? 'true' : 'false'}"
+            >
+              ${logoHtml}
+              <span>${escapeHtml(tab.label)}</span>
+            </button>
+          `;
+        }).join('');
+
+        updateNavScrollButtons();
+      }
+
+      function updateNavScrollButtons() {
+        const navEl = document.getElementById('navTabs');
+        const leftBtn = document.getElementById('navScrollLeft');
+        const rightBtn = document.getElementById('navScrollRight');
+        if (!navEl || !leftBtn || !rightBtn) return;
+
+        const maxScroll = Math.max(0, navEl.scrollWidth - navEl.clientWidth);
+        leftBtn.disabled = navEl.scrollLeft <= 2;
+        rightBtn.disabled = navEl.scrollLeft >= maxScroll - 2;
+      }
+
+      function setActiveTab(tabId) {
+        if (!NAV_TABS.some(t => t.id === tabId)) return;
+        state.activeTab = tabId;
+        state.unitSearch = '';
+        state.unitStatusFilter = 'ALL';
+        saveLocalState();
+        renderNavTabs();
+        renderTabContent();
+      }
+
+      function clearBreachTimers() {
+        if (Array.isArray(state.breachTimers)) {
+          state.breachTimers.forEach(id => clearTimeout(id));
+        }
+        state.breachTimers = [];
+        if (state.breachInterval) {
+          clearInterval(state.breachInterval);
+          state.breachInterval = null;
+        }
+        if (state.breachRafId) {
+          cancelAnimationFrame(state.breachRafId);
+          state.breachRafId = null;
+        }
+      }
+
+      function finishBreachSequence() {
+        clearBreachTimers();
+        state.breachActive = false;
+        const overlay = document.getElementById('breach-transition');
+        const intro = document.getElementById('intro-screen');
+        const mainApp = document.getElementById('main-app');
+        const ring = document.getElementById('scannerOuterRing');
+        const fill = document.getElementById('breachProgressFill');
+
+        if (ring) ring.classList.remove('is-scanning');
+        if (fill) fill.style.width = '100%';
+
+        if (overlay) {
+          overlay.classList.remove('is-breaching');
+          overlay.style.display = 'none';
+          overlay.style.opacity = '0';
+          overlay.style.visibility = 'hidden';
+          overlay.style.pointerEvents = 'none';
+          overlay.setAttribute('aria-hidden', 'true');
+        }
+
+        if (intro) {
+          intro.classList.add('dismissed');
+          intro.style.display = 'none';
+          intro.style.opacity = '0';
+          intro.style.visibility = 'hidden';
+          intro.style.pointerEvents = 'none';
+          intro.setAttribute('aria-hidden', 'true');
+        }
+
+        if (mainApp) {
+          mainApp.classList.remove('hidden');
+          mainApp.style.display = 'block';
+          mainApp.style.opacity = '1';
+          mainApp.style.visibility = 'visible';
+        }
+
+        renderNavTabs();
+        renderTabContent();
+      }
+
+      function startTenSecondBreach() {
+        if (state.breachActive) return;
+        clearBreachTimers();
+        state.breachActive = true;
+
+        const intro = document.getElementById('intro-screen');
+        const overlay = document.getElementById('breach-transition');
+        const statusLabel = document.getElementById('breachStatusLabel');
+        const progressFill = document.getElementById('breachProgressFill');
+        const ring = document.getElementById('scannerOuterRing');
+
+        if (ring) ring.classList.add('is-scanning');
+        if (intro) {
+          intro.classList.add('dismissed');
+          intro.style.display = 'none';
+          intro.style.opacity = '0';
+          intro.style.visibility = 'hidden';
+          intro.style.pointerEvents = 'none';
+          intro.setAttribute('aria-hidden', 'true');
+        }
+
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!overlay || prefersReduced) {
+          finishBreachSequence();
+          return;
+        }
+
+        if (progressFill) progressFill.style.width = '0%';
+        if (statusLabel) statusLabel.textContent = 'INITIATING BREACH · 10S';
+
+        overlay.style.display = 'block';
+        overlay.style.opacity = '1';
+        overlay.style.visibility = 'visible';
+        overlay.style.pointerEvents = 'auto';
+        overlay.setAttribute('aria-hidden', 'false');
+        overlay.classList.remove('is-breaching');
+        void overlay.offsetWidth;
+        overlay.classList.add('is-breaching');
+
+        const startTime = performance.now();
+
+        const tickProgress = () => {
+          if (!state.breachActive) return;
+          const elapsed = performance.now() - startTime;
+          const pct = Math.min(100, Math.round((elapsed / BREACH_DURATION_MS) * 100));
+          const remainingSec = Math.max(0, Math.ceil((BREACH_DURATION_MS - elapsed) / 1000));
+
+          if (progressFill) progressFill.style.width = `${pct}%`;
+          if (statusLabel) {
+            if (pct < 35) statusLabel.textContent = `SCANNING CLEARANCE · ${remainingSec}S`;
+            else if (pct < 75) statusLabel.textContent = `SYNCING TACTICAL ROSTERS · ${remainingSec}S`;
+            else statusLabel.textContent = `UNLOCKING SWAT DATABASE · ${remainingSec}S`;
+          }
+
+          if (elapsed >= BREACH_DURATION_MS) {
+            finishBreachSequence();
+            return;
+          }
+
+          state.breachRafId = requestAnimationFrame(tickProgress);
+        };
+
+        state.breachRafId = requestAnimationFrame(tickProgress);
+        state.breachInterval = setInterval(() => {
+          if (!state.breachActive) return;
+          if (performance.now() - startTime >= BREACH_DURATION_MS) {
+            finishBreachSequence();
+          }
+        }, 250);
+
+        const doneTimer = setTimeout(() => {
+          finishBreachSequence();
+        }, BREACH_DURATION_MS + 120);
+
+        state.breachTimers.push(doneTimer);
+      }
+
+      let __lastScannerTriggerAt = 0;
+      let __swatAudioCtx = null;
+
+      function getSwatAudioContext() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          if (!__swatAudioCtx || __swatAudioCtx.state === 'closed') {
+            __swatAudioCtx = new AudioCtx();
+          }
+          if (__swatAudioCtx.state === 'suspended') {
+            __swatAudioCtx.resume().catch(() => {});
+          }
+          return __swatAudioCtx;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function playIntroScannerClickSound() {
+        try {
+          const ctx = getSwatAudioContext();
+          if (!ctx) return;
+
+          const now = ctx.currentTime;
+
+          const noiseLen = Math.floor(ctx.sampleRate * 0.045);
+          const noiseBuffer = ctx.createBuffer(1, noiseLen, ctx.sampleRate);
+          const noiseData = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < noiseLen; i++) {
+            const env = Math.pow(1 - i / noiseLen, 2.6);
+            noiseData[i] = (Math.random() * 2 - 1) * env;
+          }
+
+          const latchNoise = ctx.createBufferSource();
+          latchNoise.buffer = noiseBuffer;
+
+          const latchFilter = ctx.createBiquadFilter();
+          latchFilter.type = 'bandpass';
+          latchFilter.frequency.setValueAtTime(1650, now);
+          latchFilter.Q.setValueAtTime(2.4, now);
+
+          const latchGain = ctx.createGain();
+          latchGain.gain.setValueAtTime(0.22, now);
+          latchGain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+
+          latchNoise.connect(latchFilter);
+          latchFilter.connect(latchGain);
+          latchGain.connect(ctx.destination);
+          latchNoise.start(now);
+
+          const boltOsc = ctx.createOscillator();
+          const boltGain = ctx.createGain();
+          boltOsc.type = 'triangle';
+          boltOsc.frequency.setValueAtTime(260, now + 0.025);
+          boltOsc.frequency.exponentialRampToValueAtTime(640, now + 0.11);
+          boltGain.gain.setValueAtTime(0.001, now + 0.025);
+          boltGain.gain.linearRampToValueAtTime(0.11, now + 0.04);
+          boltGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.12);
+          boltOsc.connect(boltGain);
+          boltGain.connect(ctx.destination);
+          boltOsc.start(now + 0.025);
+          boltOsc.stop(now + 0.125);
+
+          const chimeNotes = [
+            { freq: 587.33, start: 0.09, dur: 0.11, peak: 0.085 },
+            { freq: 880.00, start: 0.16, dur: 0.22, peak: 0.095 }
+          ];
+
+          chimeNotes.forEach(n => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(n.freq, now + n.start);
+
+            gain.gain.setValueAtTime(0.0008, now + n.start);
+            gain.gain.linearRampToValueAtTime(n.peak, now + n.start + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0006, now + n.start + n.dur);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + n.start);
+            osc.stop(now + n.start + n.dur + 0.02);
+          });
+        } catch (_) {}
+      }
+
+      function triggerScannerBreachSafe(e) {
+        const now = Date.now();
+        if (now - __lastScannerTriggerAt < 250) {
+          if (e && e.cancelable) e.preventDefault();
+          return;
+        }
+        __lastScannerTriggerAt = now;
+        if (e && e.cancelable) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        playIntroScannerClickSound();
+        startTenSecondBreach();
+      }
+
+      window.__SWAT_TRIGGER_BREACH__ = triggerScannerBreachSafe;
+
+      function renderQuotaAndPromotionReference() {
+        const promoRows = [
+          { rank: 'Corporal', pts: '250 Points' },
+          { rank: 'Staff Sergeant', pts: '350 Points' },
+          { rank: 'Master Sergeant', pts: '500 Points' },
+          { rank: 'Senior Master Sergeant', pts: '550 Points' },
+          { rank: 'Chief Master Sergeant', pts: '700 Points' },
+          { rank: 'Executive Master Sergeant', pts: '750 Points' }
+        ].map(item => `
+          <tr>
+            <td style="font-weight:800; color:#f4f7fc;">${escapeHtml(item.rank)}</td>
+            <td class="mono" style="text-align:center; font-weight:800; color:#eab308;">→</td>
+            <td class="mono" style="text-align:right; font-weight:900; color:#86efac;">${escapeHtml(item.pts)}</td>
+          </tr>
+        `).join('');
+
+        const quotaRows = [
+          { role: 'Director', req: 'N/A' },
+          { role: 'Deputy Director', req: 'N/A' },
+          { role: 'Chief of Operation', req: '3 events daily' },
+          { role: 'Vice Chief of Operation', req: '3 events daily' },
+          { role: 'Course Director', req: '3 events daily' },
+          { role: 'Intelligence Commanding Officer', req: '3 events daily' },
+          { role: 'Company Commanding Officer', req: '4 events daily' },
+          { role: 'Company Executive Officer', req: '3 events daily' },
+          { role: 'Detachment Commanding Officer', req: '5 events daily' },
+          { role: 'Company Head Instructor', req: '5 events daily' },
+          { role: 'Company Instructor', req: '5 events daily' },
+          { role: 'Personnel', req: 'ATTEND 4 Events weekly and achieve 200 pts' }
+        ].map(item => `
+          <tr>
+            <td style="font-weight:800; color:#f4f7fc;">${escapeHtml(item.role)}</td>
+            <td class="mono" style="text-align:center; font-weight:800; color:#eab308;">→</td>
+            <td style="font-weight:700; color:#c5d0e0;">${escapeHtml(item.req)}</td>
+          </tr>
+        `).join('');
+
+        const responsibilityRows = [
+          { section: 'HIGH COMMAND', role: 'Director', resp: 'Overseer and runs the Division' },
+          { section: 'HIGH COMMAND', role: 'Deputy Director', resp: 'Overseer of Academy' },
+          { section: 'HIGH COMMAND', role: 'Chief of Operation', resp: 'Overseer of HRT and SRT' },
+          { section: 'HIGH COMMAND', role: 'Vice Chief of Operation', resp: 'Oversee the Operation' },
+          { section: 'HIGH COMMAND', role: 'Intelligence Commanding Officer', resp: 'Overseer of Database and Commanding Officer of TIC.' },
+          { section: 'HIGH COMMAND', role: 'Course Director', resp: 'Director of Academy' },
+          { section: 'HIGH RANK', role: 'Company Commanding Officer', resp: 'Lead a company within the Division' },
+          { section: 'HIGH RANK', role: 'Company Executive Officer', resp: 'Lead a company within the Division together with CCO' },
+          { section: 'HIGH RANK', role: 'Detachment Commanding Officer', resp: 'Leading a detachment within a company in the Divsion' },
+          { section: 'STAFF', role: 'Company Head Instructor', resp: 'Supervising Unit Instructors and handling the Academy' },
+          { section: 'STAFF', role: 'Company Instructor', resp: 'Hosting selections and phases in the Academy' },
+          { section: 'STAFF', role: 'Company Junior Instructor', resp: 'Must pass the Instructor course' },
+          { section: 'NORMAL', role: 'Personnel', resp: 'Doing duties for the Division' }
+        ];
+
+        let lastSection = '';
+        const respHtml = responsibilityRows.map(item => {
+          const headerRow = item.section !== lastSection
+            ? `<tr><td colspan="2" class="mono" style="background-color:#161e2d; color:#eab308; font-size:11px; font-weight:900; letter-spacing:0.08em;">${escapeHtml(item.section)}</td></tr>`
+            : '';
+          lastSection = item.section;
+          return `
+            ${headerRow}
+            <tr>
+              <td style="font-weight:800; color:#f4f7fc;">${escapeHtml(item.role)}</td>
+              <td style="font-size:12.5px; color:#c5d0e0;">${escapeHtml(item.resp)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        const pointSystemRows = [
+          { tier: 'STAFF+', activity: 'Phases', pts: '10 Points' },
+          { tier: 'STAFF+', activity: 'Co-Host', pts: '6 Points' },
+          { tier: 'STAFF+', activity: 'Tryouts', pts: '10 points' },
+          { tier: 'LOW RANK', activity: 'Patrol', pts: '10 Points' },
+          { tier: 'LOW RANK', activity: 'Physical Training', pts: '8 Points' },
+          { tier: 'LOW RANK', activity: 'Formation Training', pts: '15 Points' },
+          { tier: 'LOW RANK', activity: 'Practice Inspection', pts: '15 Points' },
+          { tier: 'LOW RANK', activity: 'Breaching Training', pts: '20 Points' },
+          { tier: 'LOW RANK', activity: 'Combat Training', pts: '15 Points' },
+          { tier: 'LOW RANK', activity: 'Force on Force Event', pts: '30 Points' },
+          { tier: 'LOW RANK', activity: 'Operation', pts: '30 Points' },
+          { tier: 'LOW RANK', activity: 'Guard Logs', pts: '5 Points' },
+          { tier: 'LOW RANK', activity: 'On-Duty Logs', pts: '5 Points per 30mins' },
+          { tier: 'LOW RANK', activity: 'Others', pts: '10 Points' }
+        ];
+
+        let lastPointTier = '';
+        const pointSysHtml = pointSystemRows.map(item => {
+          const headerRow = item.tier !== lastPointTier
+            ? `<tr><td colspan="2" class="mono" style="background-color:#161e2d; color:#eab308; font-size:11px; font-weight:900; letter-spacing:0.08em; text-align:center;">${escapeHtml(item.tier)}</td></tr>`
+            : '';
+          lastPointTier = item.tier;
+          return `
+            ${headerRow}
+            <tr>
+              <td style="font-weight:800; color:#f4f7fc;">${escapeHtml(item.activity)}</td>
+              <td class="mono" style="text-align:right; font-weight:900; color:#86efac;">${escapeHtml(item.pts)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        const pnpaGraduateRows = [
+          { rank: 'P/LT', status: 'PNPA Graduate' },
+          { rank: 'P/CPT', status: 'PNPA Graduate' },
+          { rank: 'P/MAJ', status: 'PNPA Graduate' },
+          { rank: 'P/LTCOL', status: 'PNPA Graduate' },
+          { rank: 'P/COL', status: 'PNPA Graduate' }
+        ].map(item => `
+          <tr>
+            <td class="mono" style="font-weight:800; color:#f4f7fc;">${escapeHtml(item.rank)}</td>
+            <td style="font-weight:700; color:#c5d0e0;">${escapeHtml(item.status)}</td>
+          </tr>
+        `).join('');
+
+        return `
+          <div class="stack">
+            <div class="ref-grid">
+              <div style="display:flex; flex-direction:column; gap:14px;">
+                <div class="info-box">
+                  <div class="info-box-label">TPNP PROMOTIONAL SYSTEM</div>
+                  <div class="table-box">
+                    <table class="roster-table">
+                      <tbody>${promoRows}</tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="info-box">
+                  <div class="info-box-label">PNPA GRADUATE</div>
+                  <div class="table-box">
+                    <table class="roster-table">
+                      <tbody>${pnpaGraduateRows}</tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <div class="info-box">
+                <div class="info-box-label">WEEKLY QUOTA</div>
+                <div class="table-box">
+                  <table class="roster-table">
+                    <tbody>${quotaRows}</tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="ref-grid">
+              <div class="info-box">
+                <div class="info-box-label">ROLES &amp; RESPONSIBILITIES</div>
+                <div class="table-box">
+                  <table class="roster-table">
+                    <thead>
+                      <tr>
+                        <th>ROLE</th>
+                        <th>RESPONSIBILITIES</th>
+                      </tr>
+                    </thead>
+                    <tbody>${respHtml}</tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="info-box">
+                <div class="info-box-label">POINT SYSTEM</div>
+                <div class="table-box">
+                  <table class="roster-table">
+                    <thead>
+                      <tr>
+                        <th>EVENT / ACTIVITY</th>
+                        <th style="text-align:right;">POINTS</th>
+                      </tr>
+                    </thead>
+                    <tbody>${pointSysHtml}</tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderOverviewView() {
+        const WEEKLY_QUOTA = 60;
+        const totalPersonnel = state.roster.length;
+        const totalPoints = state.roster.reduce((sum, m) => sum + getWeeklyTotal(m), 0);
+        const cycleLabel = state.weekCycle.startDate && state.weekCycle.endDate
+          ? `${state.weekCycle.startDate} → ${state.weekCycle.endDate}`
+          : 'UNSCHEDULED CYCLE';
+        const completeCount = state.roster.filter(m => getWeeklyTotal(m) >= WEEKLY_QUOTA).length;
+        const noCompletionCount = state.roster.filter(m => getWeeklyTotal(m) === 0).length;
+
+        const quotaPct = totalPersonnel > 0
+          ? Math.round((completeCount / totalPersonnel) * 100)
+          : 0;
+
+        const inactivityNoticeCount = state.roster.filter(m => m.status === 'Warning').length;
+        const leaveOfAbsenceCount = state.roster.filter(m => m.status === 'LOA').length;
+
+        const unitRows = UNITS.map(unitName => {
+          const list = state.roster.filter(m => m.unit === unitName);
+          const staffCount = list.length;
+          const doneCount = list.filter(m => getWeeklyTotal(m) >= WEEKLY_QUOTA).length;
+          const ptsSum = list.reduce((s, m) => s + getWeeklyTotal(m), 0);
+          const donePct = staffCount > 0 ? Math.min(100, Math.round((doneCount / staffCount) * 100)) : 0;
+          const targetTab = NAV_TABS.find(t => t.id === unitName || t.unitKey === unitName)?.id || unitName;
+
+          return `
+            <tr>
+              <td>
+                <button type="button" class="unit-link-btn" data-jump-tab="${escapeHtml(targetTab)}">
+                  ${escapeHtml(unitName)}
+                </button>
+              </td>
+              <td class="mono" style="text-align:center; font-weight:800; color:#f4f7fc;">${staffCount}</td>
+              <td>
+                <div class="done-meter-wrap">
+                  <span class="mono" style="font-size:11.5px; font-weight:700; color:#c5d0e0;">${doneCount}/${staffCount}</span>
+                  <div class="done-meter-track">
+                    <div class="done-meter-fill" style="width:${donePct}%;"></div>
+                  </div>
+                </div>
+              </td>
+              <td class="mono" style="text-align:right; font-weight:900; color:#f4f7fc;">${ptsSum}</td>
+            </tr>
+          `;
+        }).join('');
+
+        const topPerformers = [...state.roster]
+          .sort((a, b) => getWeeklyTotal(b) - getWeeklyTotal(a) || a.name.localeCompare(b.name))
+          .slice(0, 6);
+
+        const topPerformersHtml = topPerformers.length === 0
+          ? `<div style="padding:14px; font-size:12px; color:#8493a9;">No personnel records available.</div>`
+          : topPerformers.map((m, i) => `
+              <div class="performer-row">
+                <div class="performer-left">
+                  <span class="performer-idx mono">${i + 1}</span>
+                  <span class="perf-green-pill" title="${escapeHtml(m.name)}">${escapeHtml(m.name)}</span>
+                </div>
+                <span class="mono" style="font-size:11.5px; font-weight:700; color:#c5d0e0;">${escapeHtml(m.divRank)}</span>
+                <span class="mono" style="font-size:12.5px; font-weight:900; color:#f4f7fc;">${getWeeklyTotal(m)}</span>
+              </div>
+            `).join('');
+
+        const needsAttention = state.roster.filter(m =>
+          getWeeklyTotal(m) === 0 || ['Warning', 'Suspended', 'Failed'].includes(m.status)
+        );
+
+        const needsAttentionHtml = needsAttention.length === 0
+          ? `<div style="padding:14px; font-size:12px; color:#86efac;">All personnel have active points and clear standing.</div>`
+          : needsAttention.map(m => {
+              const pts = getWeeklyTotal(m);
+              return `
+                <div class="attention-row">
+                  <div style="min-width:0;">
+                    <div class="attn-red-pill" title="${escapeHtml(m.name)}">${escapeHtml(m.name)}</div>
+                    <div class="attn-unit-sub">${escapeHtml(m.unit)}</div>
+                  </div>
+                  <span class="mono" style="font-size:11px; font-weight:700; color:#c5d0e0; white-space:nowrap;">${escapeHtml(m.divRank)}</span>
+                  <span class="mono" style="font-size:11px; font-weight:700; color:#8493a9; white-space:nowrap;">${pts}/${WEEKLY_QUOTA}</span>
+                  <span class="attn-zero-badge mono">${pts}</span>
+                </div>
+              `;
+            }).join('');
+
+        return `
+          <div class="stack">
+            <section class="card">
+              <div class="card-head">
+                <h2 class="card-title">OVERVIEW</h2>
+                <span class="overview-summary-meta mono">${totalPersonnel} personnel · ${totalPoints} pts · ${quotaPct}% quota · Cycle: ${escapeHtml(cycleLabel)}</span>
+              </div>
+
+              <div class="totals-grid">
+                <div class="total-tile">
+                  <div class="total-tile-value mono">${totalPersonnel}</div>
+                  <div class="total-tile-label">PERSONNEL</div>
+                </div>
+                <div class="total-tile">
+                  <div class="total-tile-value mono">${totalPoints}</div>
+                  <div class="total-tile-label">TOTAL POINTS</div>
+                </div>
+                <div class="total-tile">
+                  <div class="total-tile-value mono">${quotaPct}%</div>
+                  <div class="total-tile-label">QUOTA COMPLETE</div>
+                </div>
+                <div class="total-tile">
+                  <div class="total-tile-value mono">${completeCount}</div>
+                  <div class="total-tile-label">COMPLETE</div>
+                </div>
+                <div class="total-tile">
+                  <div class="total-tile-value mono">${noCompletionCount}</div>
+                  <div class="total-tile-label">NO COMPLETION</div>
+                </div>
+                <div class="total-tile">
+                  <div class="total-tile-value mono">${inactivityNoticeCount}</div>
+                  <div class="total-tile-label">INACTIVITY NOTICE</div>
+                </div>
+                <div class="total-tile">
+                  <div class="total-tile-value mono">${leaveOfAbsenceCount}</div>
+                  <div class="total-tile-label">LEAVE OF ABSENCE</div>
+                </div>
+              </div>
+            </section>
+
+            <div class="overview-bottom-grid">
+              <section class="card">
+                <div class="card-head">
+                  <h3 class="card-title">COMPANY</h3>
+                </div>
+                <div class="table-box" style="border:none; border-radius:0;">
+                  <table class="overview-subtable">
+                    <thead>
+                      <tr>
+                        <th>COMPANIES</th>
+                        <th style="text-align:center;">STAFF</th>
+                        <th>DONE</th>
+                        <th style="text-align:right;">PTS</th>
+                      </tr>
+                    </thead>
+                    <tbody>${unitRows}</tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <h3 class="card-title">MOST ACTIVE OPERATORS</h3>
+                </div>
+                <div>${topPerformersHtml}</div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <h3 class="card-title">WARNING</h3>
+                </div>
+                <div>${needsAttentionHtml}</div>
+              </section>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderTieredSubSections(members, unitName) {
+        const q = (state.unitSearch || '').trim().toLowerCase();
+        const stFilter = state.unitStatusFilter || 'ALL';
+
+        const filtered = members
+          .filter(m => {
+            if (stFilter !== 'ALL' && m.status !== stFilter) return false;
+            if (!q) return true;
+            return `${m.name} ${m.divRank} ${m.position} ${m.status}`.toLowerCase().includes(q);
+          })
+          .sort((a, b) => {
+            const pDiff = getPositionRankIndex(a.position) - getPositionRankIndex(b.position);
+            return pDiff !== 0 ? pDiff : a.name.localeCompare(b.name);
+          });
+
+        const tiers = getSubSectionsForUnit(unitName);
+        const grouped = new Map();
+        tiers.forEach(t => grouped.set(t, []));
+
+        filtered.forEach(m => {
+          const tier = classifyMemberTier(m, unitName);
+          if (!grouped.has(tier)) grouped.set(tiers[tiers.length - 1], []);
+          grouped.get(tier).push(m);
+        });
+
+        return tiers.map(tierName => {
+          const list = grouped.get(tierName) || [];
+          const rowsHtml = list.length === 0
+            ? `<tr><td colspan="13" style="text-align:center; padding:20px; color:#8493a9;">No personnel in ${escapeHtml(tierName)}.</td></tr>`
+            : list.map((m, idx) => {
+                const pts = normalizeDailyPoints(m.dailyPoints);
+                const total = getWeeklyTotal(m);
+                const tone = getStatusTone(m.status);
+                const totalColor = total >= 60 ? '#86efac' : (total === 0 ? '#fca5a5' : '#eab308');
+                return `
+                  <tr class="row-st-${tone}">
+                    <td class="mono" style="color:#8493a9; font-weight:700;">${idx + 1}</td>
+                    <td style="font-weight:800; color:#f4f7fc;">${escapeHtml(m.name)}</td>
+                    <td>${getDivisionRankHtml(m.divRank)}</td>
+                    <td style="font-weight:700; color:#eab308;">${escapeHtml(m.position)}</td>
+                    <td class="mono" style="font-size:12px; color:#c5d0e0;">${escapeHtml(m.joinDate)}</td>
+                    ${pts.map(v => `<td class="${v > 0 ? 'day-val mono active-pts' : 'day-val mono'}">${v}</td>`).join('')}
+                    <td class="mono" style="text-align:center; font-weight:900; color:${totalColor};">${total}</td>
+                    <td>${getStatusBadgeHtml(m.status)}</td>
+                  </tr>
+                `;
+              }).join('');
+
+          return `
+            <div class="tier-block">
+              <div class="tier-header">
+                <span class="tier-title">${escapeHtml(tierName)}</span>
+                <span class="pill-counter mono">${list.length}</span>
+              </div>
+              <div class="table-box">
+                <table class="roster-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>NAME</th>
+                      <th>DIVISION RANK</th>
+                      <th>COMPANY POSITION</th>
+                      <th>JOIN DATE</th>
+                      ${DAYS.map(d => `<th style="text-align:center;">${d}</th>`).join('')}
+                      <th style="text-align:center;">WEEKLY TOTAL</th>
+                      <th>STATUS</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rowsHtml}</tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderUnitOrCompanyView(tabMeta) {
+        const unitName = tabMeta.unitKey || tabMeta.id;
+        const unitMembers = state.roster.filter(m => m.unit === unitName);
+
+        return `
+          <div class="stack">
+            <section class="card">
+              <div class="card-head">
+                <h2 class="card-title">${escapeHtml(tabMeta.label)}</h2>
+                <span class="pill-counter mono">${unitMembers.length} ASSIGNED</span>
+              </div>
+
+              <div class="toolbar">
+                <div class="toolbar-group">
+                  <input
+                    type="text"
+                    id="unitSearchInput"
+                    class="ctrl-input"
+                    style="min-width:210px; flex:1 1 210px;"
+                    placeholder="Filter operative, rank, or position..."
+                    value="${escapeHtml(state.unitSearch)}"
+                  />
+                  <select id="unitStatusSelect" class="ctrl-select">
+                    <option value="ALL"${state.unitStatusFilter === 'ALL' ? ' selected' : ''}>All Statuses</option>
+                    ${STATUS_OPTIONS.map(st => `<option value="${escapeHtml(st)}"${state.unitStatusFilter === st ? ' selected' : ''}>${escapeHtml(st)}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="legend-row" style="margin-top:0;">
+                  <span class="status-badge st-green"><span class="status-dot"></span><span>Active / Pass</span></span>
+                  <span class="status-badge st-amber"><span class="status-dot"></span><span>Warning</span></span>
+                  <span class="status-badge st-red"><span class="status-dot"></span><span>Suspended / Failed</span></span>
+                </div>
+              </div>
+
+              ${renderTieredSubSections(unitMembers, unitName)}
+            </section>
+          </div>
+        `;
+      }
+
+      function renderInformationTabView() {
+        return `
+          <div class="stack">
+            <section class="card">
+              <div class="card-head">
+                <h2 class="card-title">INFORMATION</h2>
+                <span class="pill-counter mono">DIVISION REFERENCE</span>
+              </div>
+              ${renderQuotaAndPromotionReference()}
+            </section>
+          </div>
+        `;
+      }
+
+      function renderLogisticView() {
+        if (!state.logisticAuthenticated) {
+          return `
+            <div class="stack">
+              <section class="card" style="max-width:540px; margin:12px auto; width:100%;">
+                <div class="card-head">
+                  <h2 class="card-title">LOGISTIC OFFICER — LOG IN</h2>
+                  <span class="pill-counter mono">RESTRICTED</span>
+                </div>
+                <p style="font-size:13px; color:#c5d0e0; line-height:1.55; margin:0 0 16px;">
+                  Sign in with your Roblox username and clearance passcode to manage personnel records, award daily points, update status flags, and review private audit logs.
+                </p>
+                <form id="logisticLoginForm" class="stack" style="gap:12px;" autocomplete="off">
+                  <div class="field">
+                    <label class="field-label" for="logRobloxUsernameInput">ROBLOX USERNAME</label>
+                    <input
+                      type="text"
+                      id="logRobloxUsernameInput"
+                      class="ctrl-input"
+                      required
+                      minlength="5"
+                      maxlength="20"
+                      value=""
+                      placeholder="e.g. RNGL_R2WO"
+                      autocomplete="off"
+                    />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="logPasscodeInput">CLEARANCE PASSCODE</label>
+                    <input
+                      type="password"
+                      id="logPasscodeInput"
+                      class="ctrl-input"
+                      required
+                      value=""
+                      placeholder="Enter clearance passcode"
+                      autocomplete="new-password"
+                    />
+                  </div>
+                  <div style="display:flex; align-items:center; justify-content:flex-end; gap:10px;">
+                    <button type="submit" class="btn-gold">LOG IN</button>
+                  </div>
+                </form>
+              </section>
+            </div>
+          `;
+        }
+
+        const memberOptions = state.roster
+          .map(m => `<option value="${escapeHtml(m.name)}">${escapeHtml(m.name)} (${escapeHtml(m.unit)} · ${escapeHtml(m.divRank)})</option>`)
+          .join('');
+
+        const eventOptions = EVENT_POINT_VALUES
+          .map(ev => `<option value="${escapeHtml(ev.event)}" data-pts="${ev.pts}">${escapeHtml(ev.event)}</option>`)
+          .join('');
+
+        const editorRows = state.roster.map((m, idx) => {
+          const pts = normalizeDailyPoints(m.dailyPoints);
+          const total = getWeeklyTotal(m);
+          const tone = getStatusTone(m.status);
+          return `
+            <tr class="row-st-${tone}">
+              <td class="mono" style="color:#8493a9; font-weight:700;">${idx + 1}</td>
+              <td style="font-weight:800; color:#f4f7fc;">${escapeHtml(m.name)}</td>
+              <td>
+                <select class="mini-sel mono" data-inline-rank-name="${escapeHtml(m.name)}">
+                  ${DIVISION_RANKS.map(rk => `<option value="${escapeHtml(rk)}"${m.divRank === rk ? ' selected' : ''}>${escapeHtml(rk)}</option>`).join('')}
+                </select>
+              </td>
+              <td>
+                <select class="mini-sel" data-inline-unit-name="${escapeHtml(m.name)}">
+                  ${UNITS.map(u => `<option value="${escapeHtml(u)}"${m.unit === u ? ' selected' : ''}>${escapeHtml(u)}</option>`).join('')}
+                </select>
+              </td>
+              <td>
+                <select class="mini-sel" data-inline-pos-name="${escapeHtml(m.name)}">
+                  ${COMPANY_POSITIONS.map(pos => `<option value="${escapeHtml(pos)}"${m.position === pos ? ' selected' : ''}>${escapeHtml(pos)}</option>`).join('')}
+                </select>
+              </td>
+              ${pts.map((v, dIdx) => `
+                <td style="text-align:center;">
+                  <input
+                    type="number"
+                    min="0"
+                    max="999"
+                    class="mini-num mono"
+                    data-edit-day-name="${escapeHtml(m.name)}"
+                    data-edit-day-idx="${dIdx}"
+                    value="${v}"
+                  />
+                </td>
+              `).join('')}
+              <td class="mono" style="text-align:center; font-weight:900; color:#eab308;">${total}</td>
+              <td>
+                <select class="${getStatusSelectClass(m.status)}" data-inline-status-name="${escapeHtml(m.name)}">
+                  ${STATUS_OPTIONS.map(st => `<option value="${escapeHtml(st)}"${m.status === st ? ' selected' : ''}>${escapeHtml(st)}</option>`).join('')}
+                </select>
+              </td>
+              <td style="white-space:nowrap;">
+                <button type="button" class="btn-ghost" style="padding:4px 8px; font-size:11px;" data-open-edit-name="${escapeHtml(m.name)}">Edit</button>
+                <button type="button" class="btn-red" data-delete-name="${escapeHtml(m.name)}">Delete</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        const auditRows = state.auditLogs.length === 0
+          ? `<tr><td colspan="5" style="text-align:center; padding:18px; color:#8493a9;">No audit logs recorded.</td></tr>`
+          : state.auditLogs.map(log => `
+              <tr>
+                <td class="mono" style="font-size:11.5px; color:#8493a9; white-space:nowrap;">${escapeHtml(log.ts)}</td>
+                <td style="font-weight:800; color:#eab308;">${escapeHtml(log.officer)}</td>
+                <td><span class="pill-counter mono">${escapeHtml(log.action)}</span></td>
+                <td style="font-weight:700; color:#f4f7fc;">${escapeHtml(log.target)}</td>
+                <td style="font-size:12px; color:#c5d0e0;">${escapeHtml(log.detail)}</td>
+              </tr>
+            `).join('');
+
+        return `
+          <div class="stack">
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">LOGISTIC OFFICER CONSOLE</h2>
+                  <div style="font-size:12px; color:#c5d0e0; margin-top:4px;">
+                    Authenticated Officer: <strong class="mono" style="color:#eab308;">${escapeHtml(state.logisticOfficerName)}</strong>
+                  </div>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                  <button type="button" id="openAddPersonnelBtn" class="btn-gold">+ Add Personnel</button>
+                  <button type="button" id="lockLogisticBtn" class="btn-red">Log Out</button>
+                </div>
+              </div>
+
+              <form id="weekCycleForm" style="margin-bottom:16px; padding:12px 14px; border-radius:10px; background-color:#161e2d; border:1px solid #344460;">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+                  <span class="field-label" style="color:#eab308;">WEEKLY CYCLE SCHEDULE &amp; AUTO-RESET (LOGISTIC OFFICER ONLY)</span>
+                  <span class="pill-counter mono">${state.weekCycle.autoResetEnabled ? 'AUTO-RESET ON END: ENABLED' : 'AUTO-RESET ON END: PAUSED'}</span>
+                </div>
+                <div class="form-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr)); align-items:end;">
+                  <div class="field">
+                    <label class="field-label" for="weekStartDateInput">WEEK START DATE</label>
+                    <input type="date" id="weekStartDateInput" class="ctrl-input mono" value="${escapeHtml(state.weekCycle.startDate || '')}" required />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="weekEndDateInput">WEEK END DATE</label>
+                    <input type="date" id="weekEndDateInput" class="ctrl-input mono" value="${escapeHtml(state.weekCycle.endDate || '')}" required />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="weekAutoResetSelect">AUTO-RESET AT END</label>
+                    <select id="weekAutoResetSelect" class="ctrl-select">
+                      <option value="true"${state.weekCycle.autoResetEnabled ? ' selected' : ''}>Enabled (Auto-Reset to 0)</option>
+                      <option value="false"${!state.weekCycle.autoResetEnabled ? ' selected' : ''}>Disabled</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn-gold" style="height:37px;">Save Week Schedule</button>
+                </div>
+              </form>
+
+              <form id="awardPointsForm" class="points-grid">
+                <div class="field">
+                  <label class="field-label" for="ptMemberSelect">ROBLOX USERNAME</label>
+                  <select id="ptMemberSelect" class="ctrl-select">${memberOptions}</select>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="ptDaySelect">DAY</label>
+                  <select id="ptDaySelect" class="ctrl-select">
+                    ${DAYS.map((d, idx) => `<option value="${idx}">${d}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="ptAmountInput">POINTS</label>
+                  <input type="number" id="ptAmountInput" class="ctrl-input mono" min="1" max="500" value="30" required />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="ptEventSelect">EVENT / DETAIL</label>
+                  <select id="ptEventSelect" class="ctrl-select">${eventOptions}</select>
+                </div>
+                <button type="submit" class="btn-gold" style="height:37px;">Award Points</button>
+              </form>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h3 class="card-title">ROSTER &amp; DAILY POINTS MANAGEMENT</h3>
+                <span class="pill-counter mono">${state.roster.length} OPERATIVES</span>
+              </div>
+              <div class="table-box">
+                <table class="roster-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>NAME</th>
+                      <th>DIVISION RANK</th>
+                      <th>UNIT</th>
+                      <th>COMPANY POSITION</th>
+                      ${DAYS.map(d => `<th style="text-align:center;">${d}</th>`).join('')}
+                      <th style="text-align:center;">TOTAL</th>
+                      <th>STATUS</th>
+                      <th>ACTIONS</th>
+                    </tr>
+                  </thead>
+                  <tbody>${editorRows}</tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h3 class="card-title">PRIVATE AUDIT LOGS</h3>
+                <span class="pill-counter mono">${state.auditLogs.length} ENTRIES</span>
+              </div>
+              <div class="table-box">
+                <table class="roster-table">
+                  <thead>
+                    <tr>
+                      <th>TIMESTAMP</th>
+                      <th>OFFICER</th>
+                      <th>ACTION</th>
+                      <th>TARGET</th>
+                      <th>DETAILS</th>
+                    </tr>
+                  </thead>
+                  <tbody>${auditRows}</tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      function renderTabContent() {
+        const container = document.getElementById('tabContent');
+        if (!container) return;
+
+        const tabMeta = NAV_TABS.find(t => t.id === state.activeTab) || NAV_TABS[0];
+        if (tabMeta.kind === 'overview') {
+          container.innerHTML = renderOverviewView();
+          container.querySelectorAll('[data-jump-tab]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const target = btn.getAttribute('data-jump-tab');
+              if (target) setActiveTab(target);
+            });
+          });
+        } else if (tabMeta.kind === 'information') {
+          container.innerHTML = renderInformationTabView();
+        } else if (tabMeta.kind === 'logistic') {
+          container.innerHTML = renderLogisticView();
+          bindLogisticEvents();
+        } else {
+          container.innerHTML = renderUnitOrCompanyView(tabMeta);
+          bindUnitEvents();
+        }
+      }
+
+      function openTotalsModal() {
+        const modal = document.getElementById('totalsModal');
+        const body = document.getElementById('totalsModalBody');
+        if (!modal || !body) return;
+
+        const rowsHtml = UNITS.map(unitName => {
+          const list = state.roster.filter(m => m.unit === unitName);
+          const active = list.filter(m => m.status === 'Active / Pass' || m.status === 'Active / Staff').length;
+          const pts = list.reduce((s, m) => s + getWeeklyTotal(m), 0);
+          return `
+            <tr>
+              <td style="font-weight:800; color:#eab308;">${escapeHtml(unitName)}</td>
+              <td class="mono" style="text-align:center;">${list.length}</td>
+              <td class="mono" style="text-align:center; color:#86efac;">${active}</td>
+              <td class="mono" style="text-align:right; font-weight:900; color:#eab308;">${pts}</td>
+            </tr>
+          `;
+        }).join('');
+
+        const totalMembers = state.roster.length;
+        const totalActive = state.roster.filter(m => m.status === 'Active / Pass' || m.status === 'Active / Staff').length;
+        const totalPts = state.roster.reduce((s, m) => s + getWeeklyTotal(m), 0);
+
+        body.innerHTML = `
+          <div class="table-box">
+            <table class="roster-table">
+              <thead>
+                <tr>
+                  <th>UNIT</th>
+                  <th style="text-align:center;">PERSONNEL</th>
+                  <th style="text-align:center;">ACTIVE</th>
+                  <th style="text-align:right;">WEEKLY PTS</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+                <tr style="background-color:#1d273a;">
+                  <td style="font-weight:900; color:#eab308;">TOTAL</td>
+                  <td class="mono" style="text-align:center; font-weight:900; color:#eab308;">${totalMembers}</td>
+                  <td class="mono" style="text-align:center; font-weight:900; color:#86efac;">${totalActive}</td>
+                  <td class="mono" style="text-align:right; font-weight:900; color:#eab308;">${totalPts}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+        modal.classList.remove('hidden');
+      }
+
+      function closeTotalsModal() {
+        const modal = document.getElementById('totalsModal');
+        if (modal) modal.classList.add('hidden');
+      }
+
+      function populatePersonnelSelects(rankVal, unitVal, posVal) {
+        const rankSel = document.getElementById('pmDivRank');
+        const unitSel = document.getElementById('pmUnit');
+        const posSel = document.getElementById('pmPosition');
+        if (!rankSel || !unitSel || !posSel) return;
+
+        rankSel.innerHTML = DIVISION_RANKS.map(rk => `<option value="${escapeHtml(rk)}"${rk === rankVal ? ' selected' : ''}>${escapeHtml(rk)}</option>`).join('');
+        unitSel.innerHTML = UNITS.map(u => `<option value="${escapeHtml(u)}"${u === unitVal ? ' selected' : ''}>${escapeHtml(u)}</option>`).join('');
+        posSel.innerHTML = COMPANY_POSITIONS.map(p => `<option value="${escapeHtml(p)}"${p === posVal ? ' selected' : ''}>${escapeHtml(p)}</option>`).join('');
+      }
+
+      function openPersonnelModal(existingName) {
+        if (!state.logisticAuthenticated) {
+          showToast('Logistic Officer login required.', 'err');
+          setActiveTab('LOGISTIC OFFICER');
+          return;
+        }
+
+        const modal = document.getElementById('personnelModal');
+        const titleEl = document.getElementById('personnelModalTitle');
+        const origInput = document.getElementById('pmOriginalName');
+        const nameInput = document.getElementById('pmName');
+        const joinInput = document.getElementById('pmJoinDate');
+        const statusSel = document.getElementById('pmStatus');
+        const officerInput = document.getElementById('pmOfficer');
+        if (!modal) return;
+
+        if (existingName) {
+          const member = state.roster.find(m => m.name === existingName);
+          if (!member) return;
+          if (titleEl) titleEl.textContent = `EDIT PERSONNEL — ${member.name}`;
+          origInput.value = member.name;
+          nameInput.value = member.name;
+          populatePersonnelSelects(member.divRank, member.unit, member.position);
+          joinInput.value = member.joinDate || '2025-01-01';
+          statusSel.value = member.status;
+          officerInput.value = state.logisticOfficerName;
+        } else {
+          if (titleEl) titleEl.textContent = 'ADD PERSONNEL RECORD';
+          origInput.value = '';
+          nameInput.value = '';
+          populatePersonnelSelects('PAT', 'HRT', 'Personnel');
+          joinInput.value = new Date().toISOString().slice(0, 10);
+          statusSel.value = 'Active / Pass';
+          officerInput.value = state.logisticOfficerName;
+        }
+
+        modal.classList.remove('hidden');
+      }
+
+      function closePersonnelModal() {
+        const modal = document.getElementById('personnelModal');
+        if (modal) modal.classList.add('hidden');
+      }
+
+      function bindUnitEvents() {
+        const searchInput = document.getElementById('unitSearchInput');
+        if (searchInput) {
+          searchInput.addEventListener('input', e => {
+            state.unitSearch = e.target.value;
+            renderTabContent();
+            const restored = document.getElementById('unitSearchInput');
+            if (restored) {
+              restored.focus();
+              restored.setSelectionRange(restored.value.length, restored.value.length);
+            }
+          });
+        }
+
+        const statusSel = document.getElementById('unitStatusSelect');
+        if (statusSel) {
+          statusSel.addEventListener('change', e => {
+            state.unitStatusFilter = e.target.value;
+            renderTabContent();
+          });
+        }
+      }
+
+      function bindLogisticEvents() {
+        const loginForm = document.getElementById('logisticLoginForm');
+        if (loginForm) {
+          loginForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const usernameVal = (document.getElementById('logRobloxUsernameInput')?.value || '').trim();
+            const passVal = (document.getElementById('logPasscodeInput')?.value || '').trim();
+
+            if (usernameVal.length < 5) {
+              showToast('Roblox username must be at least 5 characters long.', 'err');
+              return;
+            }
+            if (passVal !== LOGISTIC_ACCESS_CODE) {
+              showToast('Invalid clearance passcode.', 'err');
+              return;
+            }
+
+            state.logisticAuthenticated = true;
+            state.logisticOfficerName = usernameVal;
+            saveLocalState();
+            appendAuditLog('LOG IN', usernameVal, `Authenticated Logistic Officer ${usernameVal}.`, usernameVal);
+            showToast(`Logged in as ${usernameVal}.`, 'ok');
+            renderTabContent();
+          });
+        }
+
+        const lockBtn = document.getElementById('lockLogisticBtn');
+        if (lockBtn) {
+          lockBtn.addEventListener('click', () => {
+            const officer = state.logisticOfficerName || 'OFFICER';
+            appendAuditLog('LOG OUT', officer, 'Signed out of Logistic Officer console.', officer);
+            state.logisticAuthenticated = false;
+            state.logisticOfficerName = '';
+            saveLocalState();
+            showToast('Logged out of Logistic Officer console.', 'ok');
+            renderTabContent();
+          });
+        }
+
+        const addBtn = document.getElementById('openAddPersonnelBtn');
+        if (addBtn) {
+          addBtn.addEventListener('click', () => openPersonnelModal(null));
+        }
+
+        const weekCycleForm = document.getElementById('weekCycleForm');
+        if (weekCycleForm) {
+          weekCycleForm.addEventListener('submit', e => {
+            e.preventDefault();
+            if (!state.logisticAuthenticated) {
+              showToast('Only an authenticated Logistic Officer can set the week schedule.', 'err');
+              return;
+            }
+            const startVal = (document.getElementById('weekStartDateInput')?.value || '').trim();
+            const endVal = (document.getElementById('weekEndDateInput')?.value || '').trim();
+            const autoVal = (document.getElementById('weekAutoResetSelect')?.value || 'true') === 'true';
+
+            const startDt = parseDateStartLocal(startVal);
+            const endDt = parseDateEndLocal(endVal);
+            if (!startDt || !endDt || endDt.getTime() < startDt.getTime()) {
+              showToast('Week End Date must be on or after Week Start Date.', 'err');
+              return;
+            }
+
+            const prevKey = getWeekCycleKey(state.weekCycle);
+            state.weekCycle.startDate = startVal;
+            state.weekCycle.endDate = endVal;
+            state.weekCycle.autoResetEnabled = autoVal;
+            const nextKey = getWeekCycleKey(state.weekCycle);
+            if (nextKey !== prevKey && state.weekCycle.lastResetCycleKey === prevKey) {
+              state.weekCycle.lastResetCycleKey = '';
+            }
+
+            appendAuditLog(
+              'WEEK SCHEDULE SET',
+              `${startVal} → ${endVal}`,
+              `Auto-reset ${autoVal ? 'enabled' : 'disabled'} by Logistic Officer ${state.logisticOfficerName}.`
+            );
+            saveLocalState();
+
+            const didReset = evaluateWeeklyCycleReset(false);
+            showToast(
+              didReset
+                ? `Week schedule saved (${startVal} → ${endVal}) and points were auto-reset because the end date has passed.`
+                : `Week schedule saved (${startVal} → ${endVal}).`,
+              'ok'
+            );
+            renderTabContent();
+          });
+        }
+
+        const awardForm = document.getElementById('awardPointsForm');
+        if (awardForm) {
+          const eventSel = document.getElementById('ptEventSelect');
+          const amtInput = document.getElementById('ptAmountInput');
+          if (eventSel && amtInput) {
+            eventSel.addEventListener('change', () => {
+              const opt = eventSel.options[eventSel.selectedIndex];
+              const pts = Number(opt?.getAttribute('data-pts'));
+              if (Number.isFinite(pts) && pts > 0) amtInput.value = String(pts);
+            });
+          }
+
+          awardForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const targetName = document.getElementById('ptMemberSelect')?.value;
+            const dayIdx = Number(document.getElementById('ptDaySelect')?.value);
+            const ptsToAdd = Number(document.getElementById('ptAmountInput')?.value);
+            const eventName = document.getElementById('ptEventSelect')?.value || 'Tactical Point Award';
+
+            const member = state.roster.find(m => m.name === targetName);
+            if (!member || !Number.isInteger(dayIdx) || dayIdx < 0 || dayIdx > 6 || !Number.isFinite(ptsToAdd) || ptsToAdd <= 0) {
+              showToast('Please provide valid points and selection.', 'err');
+              return;
+            }
+
+            const pts = normalizeDailyPoints(member.dailyPoints);
+            pts[dayIdx] += Math.round(ptsToAdd);
+            member.dailyPoints = pts;
+            state.dailyPoints[member.name] = [...pts];
+
+            appendAuditLog('POINTS AWARDED', member.name, `+${Math.round(ptsToAdd)} pts on ${DAYS[dayIdx]} (${eventName}).`);
+            saveLocalState();
+            showToast(`Awarded +${Math.round(ptsToAdd)} pts to ${member.name} (${DAYS[dayIdx]}).`, 'ok');
+            renderTabContent();
+          });
+        }
+
+        document.querySelectorAll('[data-inline-rank-name]').forEach(sel => {
+          sel.addEventListener('change', e => {
+            const name = e.target.getAttribute('data-inline-rank-name');
+            const member = state.roster.find(m => m.name === name);
+            if (!member) return;
+            const prev = member.divRank;
+            member.divRank = normalizeDivRank(e.target.value, member.position);
+            appendAuditLog('RANK UPDATED', member.name, `${prev} → ${member.divRank}.`);
+            saveLocalState();
+            showToast(`Updated ${member.name} rank to ${member.divRank}.`, 'ok');
+          });
+        });
+
+        document.querySelectorAll('[data-inline-unit-name]').forEach(sel => {
+          sel.addEventListener('change', e => {
+            const name = e.target.getAttribute('data-inline-unit-name');
+            const member = state.roster.find(m => m.name === name);
+            if (!member || !UNITS.includes(e.target.value)) return;
+            const prev = member.unit;
+            member.unit = e.target.value;
+            member.tierOverride = '';
+            appendAuditLog('UNIT UPDATED', member.name, `${prev} → ${member.unit}.`);
+            saveLocalState();
+            showToast(`Moved ${member.name} to ${member.unit}.`, 'ok');
+          });
+        });
+
+        document.querySelectorAll('[data-inline-pos-name]').forEach(sel => {
+          sel.addEventListener('change', e => {
+            const name = e.target.getAttribute('data-inline-pos-name');
+            const member = state.roster.find(m => m.name === name);
+            if (!member) return;
+            const prevPos = member.position;
+            const nextPos = normalizePosition(e.target.value);
+            member.position = nextPos;
+            member.divRank = normalizeDivRank(POSITION_RANK_MAP[nextPos], nextPos);
+            appendAuditLog('POSITION UPDATED', member.name, `${prevPos} → ${nextPos} (Rank: ${member.divRank}).`);
+            saveLocalState();
+            showToast(`Updated ${member.name} position to ${nextPos}.`, 'ok');
+            renderTabContent();
+          });
+        });
+
+        document.querySelectorAll('[data-edit-day-name]').forEach(inp => {
+          inp.addEventListener('change', e => {
+            const name = e.target.getAttribute('data-edit-day-name');
+            const dIdx = Number(e.target.getAttribute('data-edit-day-idx'));
+            const member = state.roster.find(m => m.name === name);
+            if (!member || !Number.isInteger(dIdx) || dIdx < 0 || dIdx > 6) return;
+            const val = Math.max(0, Math.round(Number(e.target.value) || 0));
+            const pts = normalizeDailyPoints(member.dailyPoints);
+            pts[dIdx] = val;
+            member.dailyPoints = pts;
+            state.dailyPoints[member.name] = [...pts];
+            appendAuditLog('DAILY PTS SET', member.name, `${DAYS[dIdx]} = ${val} pts.`);
+            saveLocalState();
+            showToast(`Updated ${member.name} ${DAYS[dIdx]} points to ${val}.`, 'ok');
+            renderTabContent();
+          });
+        });
+
+        document.querySelectorAll('[data-inline-status-name]').forEach(sel => {
+          sel.addEventListener('change', e => {
+            const name = e.target.getAttribute('data-inline-status-name');
+            const member = state.roster.find(m => m.name === name);
+            if (!member || !STATUS_OPTIONS.includes(e.target.value)) return;
+            const prev = member.status;
+            member.status = e.target.value;
+            appendAuditLog('STATUS UPDATED', member.name, `${prev} → ${member.status}.`);
+            saveLocalState();
+            showToast(`Updated ${member.name} status to ${member.status}.`, 'ok');
+            renderTabContent();
+          });
+        });
+
+        document.querySelectorAll('[data-open-edit-name]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openPersonnelModal(btn.getAttribute('data-open-edit-name'));
+          });
+        });
+
+        document.querySelectorAll('[data-delete-name]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-delete-name');
+            state.roster = state.roster.filter(m => m.name !== target);
+            delete state.dailyPoints[target];
+            appendAuditLog('PERSONNEL DELETED', target, 'Removed operative from roster.');
+            saveLocalState();
+            showToast(`Deleted ${target}.`, 'ok');
+            renderTabContent();
+          });
+        });
+      }
+
+      function bindGlobalEvents() {
+        const introScreen = document.getElementById('intro-screen');
+        const ring = document.getElementById('scannerOuterRing');
+        const coreBtn = document.getElementById('scannerCoreBtn');
+        const breachOverlay = document.getElementById('breach-transition');
+
+        const handleScannerPress = e => {
+          if (state.breachActive) return;
+          triggerScannerBreachSafe(e);
+        };
+
+        if (introScreen) {
+          introScreen.addEventListener('pointerdown', e => {
+            if (state.breachActive) return;
+            const target = e.target;
+            if (target && target.closest && target.closest('#scannerOuterRing, #scannerCoreBtn, [data-trigger-breach]')) {
+              handleScannerPress(e);
+            }
+          });
+          introScreen.addEventListener('click', e => {
+            if (state.breachActive) return;
+            const target = e.target;
+            if (target && target.closest && target.closest('#scannerOuterRing, #scannerCoreBtn, [data-trigger-breach]')) {
+              handleScannerPress(e);
+            }
+          });
+          introScreen.addEventListener('keydown', e => {
+            if ((e.key === 'Enter' || e.key === ' ') && !state.breachActive) {
+              handleScannerPress(e);
+            }
+          });
+        }
+
+        if (ring) {
+          ring.addEventListener('pointerdown', handleScannerPress);
+          ring.addEventListener('click', handleScannerPress);
+          ring.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              handleScannerPress(e);
+            }
+          });
+        }
+
+        if (coreBtn) {
+          coreBtn.addEventListener('pointerdown', handleScannerPress);
+          coreBtn.addEventListener('click', handleScannerPress);
+        }
+
+        if (breachOverlay) {
+          breachOverlay.addEventListener('click', e => {
+            if (!state.breachActive) return;
+            finishBreachSequence();
+          });
+        }
+
+        document.addEventListener('click', e => {
+          const triggerEl = e.target && e.target.closest
+            ? e.target.closest('[data-trigger-breach], #scannerCoreBtn, #scannerOuterRing')
+            : null;
+          if (triggerEl && !state.breachActive) {
+            const intro = document.getElementById('intro-screen');
+            if (intro && !intro.classList.contains('dismissed')) {
+              triggerScannerBreachSafe(e);
+              return;
+            }
+          }
+
+          const tabBtn = e.target && e.target.closest ? e.target.closest('#navTabs .nav-tab[data-tab]') : null;
+          if (tabBtn) {
+            const tabId = tabBtn.getAttribute('data-tab');
+            if (tabId) setActiveTab(tabId);
+          }
+        });
+
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') {
+            closeTotalsModal();
+            closePersonnelModal();
+          }
+        });
+
+        const navEl = document.getElementById('navTabs');
+        const leftBtn = document.getElementById('navScrollLeft');
+        const rightBtn = document.getElementById('navScrollRight');
+        if (leftBtn && navEl) {
+          leftBtn.addEventListener('click', () => {
+            navEl.scrollLeft -= 220;
+            updateNavScrollButtons();
+          });
+        }
+        if (rightBtn && navEl) {
+          rightBtn.addEventListener('click', () => {
+            navEl.scrollLeft += 220;
+            updateNavScrollButtons();
+          });
+        }
+        if (navEl) {
+          navEl.addEventListener('scroll', updateNavScrollButtons, { passive: true });
+        }
+        window.addEventListener('resize', updateNavScrollButtons, { passive: true });
+
+        const openTotalsBtn = document.getElementById('openTotalsBtn');
+        const closeTotalsBtn = document.getElementById('closeTotalsModalBtn');
+        const totalsModal = document.getElementById('totalsModal');
+        if (openTotalsBtn) openTotalsBtn.addEventListener('click', openTotalsModal);
+        if (closeTotalsBtn) closeTotalsBtn.addEventListener('click', closeTotalsModal);
+        if (totalsModal) {
+          totalsModal.addEventListener('click', e => {
+            if (e.target === totalsModal) closeTotalsModal();
+          });
+        }
+
+        const closePmBtn = document.getElementById('closePersonnelModalBtn');
+        const cancelPmBtn = document.getElementById('cancelPersonnelModalBtn');
+        const pmModal = document.getElementById('personnelModal');
+        const pmForm = document.getElementById('personnelForm');
+
+        if (closePmBtn) closePmBtn.addEventListener('click', closePersonnelModal);
+        if (cancelPmBtn) cancelPmBtn.addEventListener('click', closePersonnelModal);
+        if (pmModal) {
+          pmModal.addEventListener('click', e => {
+            if (e.target === pmModal) closePersonnelModal();
+          });
+        }
+
+        if (pmForm) {
+          pmForm.addEventListener('submit', e => {
+            e.preventDefault();
+            if (!state.logisticAuthenticated) {
+              showToast('Logistic Officer login required.', 'err');
+              return;
+            }
+
+            const origName = (document.getElementById('pmOriginalName')?.value || '').trim();
+            const newName = (document.getElementById('pmName')?.value || '').trim();
+            const position = normalizePosition(document.getElementById('pmPosition')?.value);
+            const rawDivRank = (document.getElementById('pmDivRank')?.value || '').trim();
+            const divRank = DIVISION_RANKS.includes(rawDivRank) ? rawDivRank : normalizeDivRank(POSITION_RANK_MAP[position], position);
+            const unit = UNITS.includes(document.getElementById('pmUnit')?.value)
+              ? document.getElementById('pmUnit').value
+              : 'HRT';
+            const joinDate = document.getElementById('pmJoinDate')?.value || '2025-01-01';
+            const status = STATUS_OPTIONS.includes(document.getElementById('pmStatus')?.value)
+              ? document.getElementById('pmStatus').value
+              : 'Active / Pass';
+            const officer = (document.getElementById('pmOfficer')?.value || state.logisticOfficerName || 'AUTHENTICATED_OFFICER').trim();
+
+            if (!newName) {
+              showToast('Roblox username is required.', 'err');
+              return;
+            }
+            if (newName.length < 5) {
+              showToast('Roblox username must be at least 5 characters long.', 'err');
+              return;
+            }
+
+            const conflict = state.roster.find(m => m.name.toLowerCase() === newName.toLowerCase() && m.name !== origName);
+            if (conflict) {
+              showToast(`Operative "${newName}" already exists.`, 'err');
+              return;
+            }
+
+            if (officer) state.logisticOfficerName = officer;
+
+            if (origName) {
+              const existing = state.roster.find(m => m.name === origName);
+              if (existing) {
+                const pts = normalizeDailyPoints(existing.dailyPoints);
+                delete state.dailyPoints[origName];
+                existing.name = newName;
+                existing.divRank = divRank;
+                existing.unit = unit;
+                existing.position = position;
+                existing.tierOverride = '';
+                existing.joinDate = joinDate;
+                existing.status = status;
+                existing.dailyPoints = pts;
+                state.dailyPoints[newName] = [...pts];
+                appendAuditLog('PERSONNEL EDITED', newName, `Updated (${unit}, ${position}, ${divRank}, ${status}).`, state.logisticOfficerName);
+                showToast(`Updated ${newName}.`, 'ok');
+              }
+            } else {
+              const freshPts = [0, 0, 0, 0, 0, 0, 0];
+              state.roster.push({
+                name: newName,
+                divRank,
+                unit,
+                position,
+                tierOverride: '',
+                joinDate,
+                status,
+                dailyPoints: freshPts
+              });
+              state.dailyPoints[newName] = [...freshPts];
+              appendAuditLog('PERSONNEL ADDED', newName, `Added to ${unit} as ${position} (${divRank}).`, state.logisticOfficerName);
+              showToast(`Added ${newName} to ${unit}.`, 'ok');
+            }
+
+            saveLocalState();
+            closePersonnelModal();
+            renderTabContent();
+          });
+        }
+
+        const toastCloseBtn = document.getElementById('toastClose');
+        if (toastCloseBtn) toastCloseBtn.addEventListener('click', hideToast);
+      }
+
+      window.SWAT_DB = {
+        startTenSecondBreach,
+        finishBreachSequence,
+        setActiveTab,
+        setBreachLogoSrc: applyBreachLogo,
+        setRankBadgeSrc,
+        openTotalsModal,
+        closeTotalsModal,
+        openPersonnelModal,
+        closePersonnelModal,
+        attachCloudSync,
+        getState: () => state
+      };
+
+      function boot() {
+        loadLocalState();
+        evaluateWeeklyCycleReset(false);
+        initBreachLogoSlot();
+        bindGlobalEvents();
+        renderNavTabs();
+        renderTabContent();
+        attachCloudSync();
+
+        setInterval(() => {
+          if (evaluateWeeklyCycleReset(true)) {
+            renderTabContent();
+          }
+        }, 60000);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBGQjzreSrzvjj3L4RBtS58qu4NXLmKq1I",
+      authDomain: "swat-database-e4675.firebaseapp.com",
+      databaseURL: "https://swat-database-e4675-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "swat-database-e4675",
+      storageBucket: "swat-database-e4675.firebasestorage.app",
+      messagingSenderId: "711570513857",
+      appId: "1:711570513857:web:c9cd797bb595a5ae785940",
+      measurementId: "G-X0VF035BFY"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const dbRef = ref(db, "swatDatabaseState");
+
+    window.saveCloudState = async function (payload) {
+      try {
+        await set(dbRef, {
+          ...payload,
+          updatedAt: Date.now()
+        });
+      } catch (err) {
+        console.error("Cloud save failed:", err);
+      }
+    };
+
+    window.listenCloudState = function (onDataReceived) {
+      onValue(dbRef, (snapshot) => {
+        if (snapshot.exists()) {
+          onDataReceived(snapshot.val());
+        }
+      });
+    };
+
+    window.SWAT_DB?.attachCloudSync?.();
+  </script>
